@@ -494,7 +494,7 @@
   setInterval(updateIndiaClock, 100);
   updateIndiaClock();
 
- // =========================================================================
+  // =========================================================================
   // 2. FACTION EMBLEMS (INLINE SVG)
   // =========================================================================
   function getFactionEmblemSvg(factionKey) {
@@ -1097,7 +1097,7 @@
   const closeButton = document.getElementById("incursion-close");
 
   const worlds = document.querySelectorAll(
-      "#incursion-scene [data-earth]"
+    "#incursion-scene [data-earth]"
   );
 
   const details = document.getElementById("incursion-details");
@@ -1109,12 +1109,12 @@
   const resetButton = document.getElementById("incursion-reset");
 
   if (
-      !scene || !openButton || !closeButton ||
-      !details || !selectedName || !statusText ||
-      !simulateButton || !eventScreen || !resetButton
+    !scene || !openButton || !closeButton ||
+    !details || !selectedName || !statusText ||
+    !simulateButton || !eventScreen || !resetButton
   ) {
-      console.error("Incursion Engine: Missing required HTML elements.");
-      return;
+    console.error("Incursion Engine: Missing required HTML elements.");
+    return;
   }
 
   /* -----------------------------------------------
@@ -1122,41 +1122,41 @@
   ----------------------------------------------- */
 
   const universes = {
-      "616": {
-          name: "EARTH-616",
-          team: "THE AVENGERS",
-          description:
-              "A major reality monitored by the multiversal observation network. Its defenders face an extraordinary dimensional threat.",
-          origin: "PRIMARY REALITY",
-          frequency: "616.024",
-          energy: "ELEVATED",
-          stability: "COMPROMISED",
-          color: "#70d8ff"
-      },
+    "616": {
+      name: "EARTH-616",
+      team: "THE AVENGERS",
+      description:
+        "A major reality monitored by the multiversal observation network. Its defenders face an extraordinary dimensional threat.",
+      origin: "PRIMARY REALITY",
+      frequency: "616.024",
+      energy: "ELEVATED",
+      stability: "COMPROMISED",
+      color: "#70d8ff"
+    },
 
-      "828": {
-          name: "EARTH-828",
-          team: "FANTASTIC FOUR",
-          description:
-              "An alternate reality associated with the Fantastic Four. Its dimensional signature is being monitored for unusual fluctuations.",
-          origin: "ALTERNATE REALITY",
-          frequency: "828.019",
-          energy: "UNSTABLE",
-          stability: "COMPROMISED",
-          color: "#e6ad76"
-      },
+    "828": {
+      name: "EARTH-828",
+      team: "FANTASTIC FOUR",
+      description:
+        "An alternate reality associated with the Fantastic Four. Its dimensional signature is being monitored for unusual fluctuations.",
+      origin: "ALTERNATE REALITY",
+      frequency: "828.019",
+      energy: "UNSTABLE",
+      stability: "COMPROMISED",
+      color: "#e6ad76"
+    },
 
-      "10005": {
-          name: "EARTH-10005",
-          team: "THE X-MEN",
-          description:
-              "A reality associated with the mutant population. The observation network has registered unusual dimensional activity.",
-          origin: "MUTANT REALITY",
-          frequency: "10005.031",
-          energy: "FLUCTUATING",
-          stability: "COMPROMISED",
-          color: "#aabde2"
-      }
+    "10005": {
+      name: "EARTH-10005",
+      team: "THE X-MEN",
+      description:
+        "A reality associated with the mutant population. The observation network has registered unusual dimensional activity.",
+      origin: "MUTANT REALITY",
+      frequency: "10005.031",
+      energy: "FLUCTUATING",
+      stability: "COMPROMISED",
+      color: "#aabde2"
+    }
   };
 
   /* -----------------------------------------------
@@ -1173,7 +1173,7 @@
   let previousBodyOverflow = "";
 
   const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+    "(prefers-reduced-motion: reduce)"
   ).matches;
 
   /* -----------------------------------------------
@@ -1280,23 +1280,23 @@
   ----------------------------------------------- */
 
   function clearSimulationTimers() {
-      simulationTimers.forEach(function (timer) {
-          clearTimeout(timer);
-      });
+    simulationTimers.forEach(function (timer) {
+      clearTimeout(timer);
+    });
 
-      simulationTimers = [];
+    simulationTimers = [];
   }
 
   function schedule(callback, delay) {
-      const timer = setTimeout(callback, delay);
-      simulationTimers.push(timer);
+    const timer = setTimeout(callback, delay);
+    simulationTimers.push(timer);
   }
 
   function stopScanning() {
-      if (scanInterval !== null) {
-          clearInterval(scanInterval);
-          scanInterval = null;
-      }
+    if (scanInterval !== null) {
+      clearInterval(scanInterval);
+      scanInterval = null;
+    }
   }
 
   /* -----------------------------------------------
@@ -1304,42 +1304,42 @@
   ----------------------------------------------- */
 
   function openEngine() {
-      if (isOpen) return;
+    if (isOpen) return;
 
-      isOpen = true;
+    isOpen = true;
 
-      previousBodyOverflow = document.body.style.overflow;
+    previousBodyOverflow = document.body.style.overflow;
 
-      scene.classList.add("active");
-      scene.setAttribute("aria-hidden", "false");
+    scene.classList.add("active");
+    scene.setAttribute("aria-hidden", "false");
 
-      document.body.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
 
-      resetEngine();
+    resetEngine();
   }
 
   function closeEngine() {
-      if (!isOpen) return;
+    if (!isOpen) return;
 
-      isOpen = false;
+    isOpen = false;
 
-      clearSimulationTimers();
-      stopScanning();
+    clearSimulationTimers();
+    stopScanning();
 
-      scene.classList.remove(
-          "active",
-          "converging",
-          "incursion-critical"
-      );
+    scene.classList.remove(
+      "active",
+      "converging",
+      "incursion-critical"
+    );
 
-      scene.setAttribute("aria-hidden", "true");
+    scene.setAttribute("aria-hidden", "true");
 
-      eventScreen.classList.remove("active");
-      eventScreen.setAttribute("aria-hidden", "true");
+    eventScreen.classList.remove("active");
+    eventScreen.setAttribute("aria-hidden", "true");
 
-      document.body.style.overflow = previousBodyOverflow;
+    document.body.style.overflow = previousBodyOverflow;
 
-      isSimulating = false;
+    isSimulating = false;
   }
 
   /* -----------------------------------------------
@@ -1347,34 +1347,34 @@
   ----------------------------------------------- */
 
   function selectUniverse(earth) {
-      if (isSimulating) return;
+    if (isSimulating) return;
 
-      const universe = universes[earth];
+    const universe = universes[earth];
 
-      if (!universe) return;
+    if (!universe) return;
 
-      selectedEarth = earth;
+    selectedEarth = earth;
 
-      worlds.forEach(function (world) {
-          const selected = world.dataset.earth === earth;
+    worlds.forEach(function (world) {
+      const selected = world.dataset.earth === earth;
 
-          world.classList.toggle("selected", selected);
+      world.classList.toggle("selected", selected);
 
-          world.setAttribute(
-              "aria-pressed",
-              String(selected)
-          );
-      });
+      world.setAttribute(
+        "aria-pressed",
+        String(selected)
+      );
+    });
 
-      selectedName.textContent = universe.name;
+    selectedName.textContent = universe.name;
 
-      statusText.textContent = "REALITY CONNECTED";
+    statusText.textContent = "REALITY CONNECTED";
 
-      simulateButton.disabled = false;
+    simulateButton.disabled = false;
 
-      updateIntelligence(universe);
+    updateIntelligence(universe);
 
-      startScanning();
+    startScanning();
   }
 
   /* -----------------------------------------------
@@ -1382,10 +1382,10 @@
   ----------------------------------------------- */
 
   function updateIntelligence(universe) {
-      details.style.borderLeft =
-          "2px solid " + universe.color;
+    details.style.borderLeft =
+      "2px solid " + universe.color;
 
-      details.innerHTML = `
+    details.innerHTML = `
           <div style="animation: incOpen 0.4s ease both">
 
               <small style="
@@ -1480,29 +1480,29 @@
   ----------------------------------------------- */
 
   function startScanning() {
-      stopScanning();
+    stopScanning();
 
-      const readings = [
-          "DIMENSIONAL SCAN ACTIVE",
-          "ANALYSING ENERGY SIGNATURE",
-          "MONITORING REALITY STABILITY",
-          "SIGNAL SYNCHRONIZATION ACTIVE"
-      ];
+    const readings = [
+      "DIMENSIONAL SCAN ACTIVE",
+      "ANALYSING ENERGY SIGNATURE",
+      "MONITORING REALITY STABILITY",
+      "SIGNAL SYNCHRONIZATION ACTIVE"
+    ];
 
-      let index = 0;
+    let index = 0;
 
-      scanInterval = setInterval(function () {
-          if (!isOpen || isSimulating) return;
+    scanInterval = setInterval(function () {
+      if (!isOpen || isSimulating) return;
 
-          statusText.textContent = readings[index];
+      statusText.textContent = readings[index];
 
-          index++;
+      index++;
 
-          if (index >= readings.length) {
-              index = 0;
-          }
+      if (index >= readings.length) {
+        index = 0;
+      }
 
-      }, 1800);
+    }, 1800);
   }
 
   /* -----------------------------------------------
@@ -1510,46 +1510,46 @@
   ----------------------------------------------- */
 
   function startSimulation() {
-      if (!selectedEarth || isSimulating) return;
+    if (!selectedEarth || isSimulating) return;
 
-      isSimulating = true;
+    isSimulating = true;
 
-      clearSimulationTimers();
-      stopScanning();
+    clearSimulationTimers();
+    stopScanning();
 
-      simulateButton.disabled = true;
+    simulateButton.disabled = true;
 
-      statusText.textContent = "CONVERGENCE INITIATED";
+    statusText.textContent = "CONVERGENCE INITIATED";
 
-      worlds.forEach(function (world) {
-          world.disabled = true;
-      });
+    worlds.forEach(function (world) {
+      world.disabled = true;
+    });
 
-      /* Stage 1: Energy detection */
+    /* Stage 1: Energy detection */
 
-      schedule(function () {
-          statusText.textContent = "DIMENSIONAL FREQUENCIES INTERFERING";
+    schedule(function () {
+      statusText.textContent = "DIMENSIONAL FREQUENCIES INTERFERING";
 
-          scene.classList.add("converging");
+      scene.classList.add("converging");
 
-      }, 300);
+    }, 300);
 
-      /* Stage 2: Reality instability */
+    /* Stage 2: Reality instability */
 
-      schedule(function () {
-          statusText.textContent = "REALITY STABILITY CRITICAL";
+    schedule(function () {
+      statusText.textContent = "REALITY STABILITY CRITICAL";
 
-          scene.classList.add("incursion-critical");
+      scene.classList.add("incursion-critical");
 
-      }, 1800);
+    }, 1800);
 
-      /* Stage 3: Incursion event */
+    /* Stage 3: Incursion event */
 
-      schedule(function () {
-          eventScreen.classList.add("active");
-          eventScreen.setAttribute("aria-hidden", "false");
+    schedule(function () {
+      eventScreen.classList.add("active");
+      eventScreen.setAttribute("aria-hidden", "false");
 
-      }, 5300);
+    }, 5300);
   }
 
   /* -----------------------------------------------
@@ -1557,35 +1557,35 @@
   ----------------------------------------------- */
 
   function resetEngine() {
-      clearSimulationTimers();
-      stopScanning();
+    clearSimulationTimers();
+    stopScanning();
 
-      selectedEarth = null;
-      isSimulating = false;
+    selectedEarth = null;
+    isSimulating = false;
 
-      scene.classList.remove(
-          "converging",
-          "incursion-critical"
-      );
+    scene.classList.remove(
+      "converging",
+      "incursion-critical"
+    );
 
-      eventScreen.classList.remove("active");
-      eventScreen.setAttribute("aria-hidden", "true");
+    eventScreen.classList.remove("active");
+    eventScreen.setAttribute("aria-hidden", "true");
 
-      worlds.forEach(function (world) {
-          world.classList.remove("selected");
-          world.disabled = false;
+    worlds.forEach(function (world) {
+      world.classList.remove("selected");
+      world.disabled = false;
 
-          world.setAttribute("aria-pressed", "false");
-      });
+      world.setAttribute("aria-pressed", "false");
+    });
 
-      selectedName.textContent = "NONE";
-      statusText.textContent = "AWAITING INPUT";
+    selectedName.textContent = "NONE";
+    statusText.textContent = "AWAITING INPUT";
 
-      simulateButton.disabled = true;
+    simulateButton.disabled = true;
 
-      details.removeAttribute("style");
+    details.removeAttribute("style");
 
-      details.innerHTML = `
+    details.innerHTML = `
           <div class="incursion-intel-empty">
               <span>◉</span>
               <strong>NO REALITY SELECTED</strong>
@@ -1603,22 +1603,22 @@
   closeButton.addEventListener("click", closeEngine);
 
   worlds.forEach(function (world) {
-      world.addEventListener("click", function () {
-          selectUniverse(world.dataset.earth);
-      });
+    world.addEventListener("click", function () {
+      selectUniverse(world.dataset.earth);
+    });
   });
 
   simulateButton.addEventListener("click", startSimulation);
 
   resetButton.addEventListener("click", function () {
-      resetEngine();
-      startScanning();
+    resetEngine();
+    startScanning();
   });
 
   document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && isOpen) {
-          closeEngine();
-      }
+    if (event.key === "Escape" && isOpen) {
+      closeEngine();
+    }
   });
 
   /* -----------------------------------------------
@@ -1628,5 +1628,435 @@
   resetEngine();
 
   console.log("Incursion Engine initialized.");
+
+})();
+
+
+
+/* =====================================================
+   THE THRONE ROOM — DOCTOR DOOM EXPERIENCE
+   Completely isolated from the main website
+===================================================== */
+
+(function () {
+
+  // -----------------------------------------------
+  // 1. GET HTML ELEMENTS
+  // -----------------------------------------------
+
+  const experience = document.getElementById("doom-experience");
+  const openButton = document.getElementById("doom-open");
+  const exitButton = document.getElementById("doom-exit");
+
+  const entrance = document.getElementById("doom-entrance");
+  const enterButton = document.getElementById("doom-enter");
+
+  const throneRoom = document.getElementById("doom-throne-room");
+  const revealScene = document.getElementById("doom-reveal-scene");
+
+  const infoPanel = document.getElementById("doom-information");
+  const infoTitle = document.getElementById("doom-info-title");
+  const infoDescription = document.getElementById("doom-info-description");
+  const infoClose = document.getElementById("doom-info-close");
+
+  const revealButton = document.getElementById("doom-reveal");
+  const returnButton = document.getElementById("doom-return");
+
+  const discoveryCount = document.getElementById("doom-discovery-count");
+  const canvas = document.getElementById("doom-canvas");
+
+  // Check whether the required HTML exists.
+  if (
+    !experience ||
+    !openButton ||
+    !exitButton ||
+    !entrance ||
+    !enterButton ||
+    !throneRoom ||
+    !revealScene ||
+    !canvas
+  ) {
+    console.error("Throne Room: Required HTML elements are missing.");
+    return;
+  }
+
+
+  // -----------------------------------------------
+  // 2. EXPERIENCE STATE
+  // -----------------------------------------------
+
+  let previousOverflow = "";
+  let animationFrame = null;
+  let particles = [];
+  let canvasWidth = 0;
+  let canvasHeight = 0;
+
+  const discovered = new Set();
+
+  const context = canvas.getContext("2d");
+
+  if (!context) {
+    console.error("Throne Room: Canvas is not supported.");
+    return;
+  }
+
+
+  // -----------------------------------------------
+  // 3. DISCOVERY DATABASE
+  // -----------------------------------------------
+
+  const discoveryData = {
+
+    throne: {
+      title: "THE THRONE OF DOOM",
+      description:
+        "The seat of Latverian authority. From this throne, Victor von Doom commands his kingdom and pursues a vision of absolute order."
+    },
+
+    kingdom: {
+      title: "THE KINGDOM OF LATVERIA",
+      description:
+        "A sovereign nation ruled by Doctor Doom. Latveria is more than a territory. It is the foundation of Doom's power, identity and legacy."
+    },
+
+    technology: {
+      title: "DOOM'S TECHNOLOGY",
+      description:
+        "Science, engineering and mysticism converge in Doom's creations. His technological mastery makes him one of the most formidable minds in the Marvel universe."
+    }
+
+  };
+
+
+  // -----------------------------------------------
+  // 4. SCENE MANAGEMENT
+  // -----------------------------------------------
+
+  function showScene(scene) {
+
+    entrance.classList.remove("active");
+    throneRoom.classList.remove("active");
+    revealScene.classList.remove("active");
+
+    scene.classList.add("active");
+
+  }
+
+
+  // -----------------------------------------------
+  // 5. OPEN THE THRONE ROOM
+  // -----------------------------------------------
+
+  function openExperience() {
+
+    previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    experience.classList.add("active");
+    experience.setAttribute("aria-hidden", "false");
+
+    showScene(entrance);
+
+    infoPanel.classList.remove("open");
+
+    startParticles();
+
+  }
+
+  openButton.addEventListener("click", openExperience);
+
+
+  // -----------------------------------------------
+  // 6. ENTER THE KINGDOM
+  // -----------------------------------------------
+
+  enterButton.addEventListener("click", function () {
+
+    showScene(throneRoom);
+
+  });
+
+
+  // -----------------------------------------------
+  // 7. EXIT THE EXPERIENCE
+  // -----------------------------------------------
+
+  function closeExperience() {
+
+    experience.classList.remove("active");
+    experience.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = previousOverflow;
+
+    infoPanel.classList.remove("open");
+
+    stopParticles();
+
+    showScene(entrance);
+
+  }
+
+  exitButton.addEventListener("click", closeExperience);
+
+
+  // -----------------------------------------------
+  // 8. DISCOVERY SYSTEM
+  // -----------------------------------------------
+
+  const discoveryButtons = document.querySelectorAll(
+    "#doom-experience .doom-discovery"
+  );
+
+  discoveryButtons.forEach(function (button) {
+
+    button.addEventListener("click", function () {
+
+      const discoveryName = button.dataset.discovery;
+
+      const data = discoveryData[discoveryName];
+
+      if (!data) {
+        return;
+      }
+
+      // Update information panel.
+      infoTitle.textContent = data.title;
+      infoDescription.textContent = data.description;
+
+      infoPanel.classList.add("open");
+
+      // Record discovery.
+      discovered.add(discoveryName);
+
+      button.classList.add("discovered");
+
+      // Update counter.
+      if (discoveryCount) {
+
+        discoveryCount.textContent =
+          discovered.size + " / 3";
+
+      }
+
+    });
+
+  });
+
+
+  // -----------------------------------------------
+  // 9. CLOSE INFORMATION PANEL
+  // -----------------------------------------------
+
+  if (infoClose) {
+
+    infoClose.addEventListener("click", function () {
+
+      infoPanel.classList.remove("open");
+
+    });
+
+  }
+
+
+  // -----------------------------------------------
+  // 10. FINAL REVEAL
+  // -----------------------------------------------
+
+  if (revealButton) {
+
+    revealButton.addEventListener("click", function () {
+
+      showScene(revealScene);
+
+    });
+
+  }
+
+
+  // -----------------------------------------------
+  // 11. RETURN TO THRONE ROOM
+  // -----------------------------------------------
+
+  if (returnButton) {
+
+    returnButton.addEventListener("click", function () {
+
+      showScene(throneRoom);
+
+    });
+
+  }
+
+
+  // -----------------------------------------------
+  // 12. ATMOSPHERIC PARTICLES
+  // -----------------------------------------------
+
+  function resizeCanvas() {
+
+    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+
+    canvasWidth = window.innerWidth;
+    canvasHeight = window.innerHeight;
+
+    canvas.width = canvasWidth * ratio;
+    canvas.height = canvasHeight * ratio;
+
+    canvas.style.width = canvasWidth + "px";
+    canvas.style.height = canvasHeight + "px";
+
+    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  }
+
+
+  function createParticles() {
+
+    particles = [];
+
+    const particleCount = Math.min(
+      65,
+      Math.max(25, Math.floor(canvasWidth / 20))
+    );
+
+    for (let i = 0; i < particleCount; i++) {
+
+      particles.push({
+
+        x: Math.random() * canvasWidth,
+        y: Math.random() * canvasHeight,
+
+        size: Math.random() * 2 + 0.5,
+
+        speedX: (Math.random() - 0.5) * 0.35,
+        speedY: Math.random() * -0.5 - 0.1,
+
+        opacity: Math.random() * 0.5 + 0.15
+
+      });
+
+    }
+
+  }
+
+
+  function drawParticles() {
+
+    if (!experience.classList.contains("active")) {
+      return;
+    }
+
+    context.clearRect(0, 0, canvasWidth, canvasHeight);
+
+    particles.forEach(function (particle) {
+
+      particle.x += particle.speedX;
+      particle.y += particle.speedY;
+
+      // Recycle particles when they leave the screen.
+      if (particle.y < -5) {
+        particle.y = canvasHeight + 5;
+        particle.x = Math.random() * canvasWidth;
+      }
+
+      if (particle.x < -5) {
+        particle.x = canvasWidth + 5;
+      }
+
+      if (particle.x > canvasWidth + 5) {
+        particle.x = -5;
+      }
+
+      context.beginPath();
+
+      context.arc(
+        particle.x,
+        particle.y,
+        particle.size,
+        0,
+        Math.PI * 2
+      );
+
+      context.fillStyle =
+        "rgba(150, 190, 145, " + particle.opacity + ")";
+
+      context.fill();
+
+    });
+
+    animationFrame = requestAnimationFrame(drawParticles);
+
+  }
+
+
+  function startParticles() {
+
+    stopParticles();
+
+    resizeCanvas();
+    createParticles();
+
+    drawParticles();
+
+  }
+
+
+  function stopParticles() {
+
+    if (animationFrame !== null) {
+
+      cancelAnimationFrame(animationFrame);
+      animationFrame = null;
+
+    }
+
+  }
+
+
+  // -----------------------------------------------
+  // 13. WINDOW RESIZE
+  // -----------------------------------------------
+
+  window.addEventListener("resize", function () {
+
+    if (experience.classList.contains("active")) {
+
+      resizeCanvas();
+      createParticles();
+
+    }
+
+  });
+
+
+  // -----------------------------------------------
+  // 14. ESCAPE KEY
+  // -----------------------------------------------
+
+  document.addEventListener("keydown", function (event) {
+
+    if (!experience.classList.contains("active")) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+
+      if (infoPanel.classList.contains("open")) {
+
+        infoPanel.classList.remove("open");
+
+      } else {
+
+        closeExperience();
+
+      }
+
+    }
+
+  });
+
+
+  console.log("THE THRONE ROOM: SYSTEM ONLINE");
 
 })();
