@@ -1023,47 +1023,35 @@
   stepParticles();
 
   // =========================================================================
-  // 8. WEB AUDIO FACTION SOUNDSCAPE
+  // 8. AVENGERS: DOOMSDAY THEME
   // =========================================================================
+
+  const doomTheme = document.getElementById('doomTheme');
+
   function startSoundscape() {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
-    if (!audioCtx) audioCtx = new AudioContextClass();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (!doomTheme) return;
 
-    audioPlaying = true;
-    audioToggleBtn.classList.add('active');
-    audioToggleBtn.setAttribute('aria-pressed', 'true');
-    audioToggleBtn.querySelector('.ctrl-icon').textContent = '🔊';
-    audioToggleBtn.querySelector('.ctrl-label').textContent = 'SOUNDSCAPE: ON';
+    doomTheme.volume = 0.5;
 
-    const playPulse = () => {
-      if (!audioPlaying || !audioCtx) return;
-      const now = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
+    doomTheme.play().then(() => {
+      audioPlaying = true;
 
-      const freqMap = { doom: 55, avengers: 73.42, xmen: 65.41, f4: 82.41 };
-      osc.type = currentFaction === 'doom' ? 'sawtooth' : 'triangle';
-      osc.frequency.setValueAtTime(freqMap[currentFaction] || 55, now);
+      audioToggleBtn.classList.add('active');
+      audioToggleBtn.setAttribute('aria-pressed', 'true');
+      audioToggleBtn.querySelector('.ctrl-icon').textContent = '🔊';
+      audioToggleBtn.querySelector('.ctrl-label').textContent = 'SOUNDSCAPE: ON';
 
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(0.03, now + 0.35);
-      gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.85);
-
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + 1.9);
-    };
-
-    playPulse();
-    audioInterval = setInterval(playPulse, 2000);
+    }).catch(error => {
+      console.error('Audio playback failed:', error);
+    });
   }
 
   function stopSoundscape() {
     audioPlaying = false;
-    clearInterval(audioInterval);
+
+    doomTheme.pause();
+    doomTheme.currentTime = 0;
+
     audioToggleBtn.classList.remove('active');
     audioToggleBtn.setAttribute('aria-pressed', 'false');
     audioToggleBtn.querySelector('.ctrl-icon').textContent = '🔇';
@@ -1071,15 +1059,16 @@
   }
 
   audioToggleBtn.addEventListener('click', () => {
-    if (audioPlaying) stopSoundscape();
-    else startSoundscape();
+    if (audioPlaying) {
+      stopSoundscape();
+    } else {
+      startSoundscape();
+    }
   });
 
   // Initial boot
   renderFaction('doom');
 })();
-
-
 /* =====================================================
    THE INCURSION ENGINE
    Independent Interaction & Simulation System
@@ -1628,435 +1617,5 @@
   resetEngine();
 
   console.log("Incursion Engine initialized.");
-
-})();
-
-
-
-/* =====================================================
-   THE THRONE ROOM — DOCTOR DOOM EXPERIENCE
-   Completely isolated from the main website
-===================================================== */
-
-(function () {
-
-  // -----------------------------------------------
-  // 1. GET HTML ELEMENTS
-  // -----------------------------------------------
-
-  const experience = document.getElementById("doom-experience");
-  const openButton = document.getElementById("doom-open");
-  const exitButton = document.getElementById("doom-exit");
-
-  const entrance = document.getElementById("doom-entrance");
-  const enterButton = document.getElementById("doom-enter");
-
-  const throneRoom = document.getElementById("doom-throne-room");
-  const revealScene = document.getElementById("doom-reveal-scene");
-
-  const infoPanel = document.getElementById("doom-information");
-  const infoTitle = document.getElementById("doom-info-title");
-  const infoDescription = document.getElementById("doom-info-description");
-  const infoClose = document.getElementById("doom-info-close");
-
-  const revealButton = document.getElementById("doom-reveal");
-  const returnButton = document.getElementById("doom-return");
-
-  const discoveryCount = document.getElementById("doom-discovery-count");
-  const canvas = document.getElementById("doom-canvas");
-
-  // Check whether the required HTML exists.
-  if (
-    !experience ||
-    !openButton ||
-    !exitButton ||
-    !entrance ||
-    !enterButton ||
-    !throneRoom ||
-    !revealScene ||
-    !canvas
-  ) {
-    console.error("Throne Room: Required HTML elements are missing.");
-    return;
-  }
-
-
-  // -----------------------------------------------
-  // 2. EXPERIENCE STATE
-  // -----------------------------------------------
-
-  let previousOverflow = "";
-  let animationFrame = null;
-  let particles = [];
-  let canvasWidth = 0;
-  let canvasHeight = 0;
-
-  const discovered = new Set();
-
-  const context = canvas.getContext("2d");
-
-  if (!context) {
-    console.error("Throne Room: Canvas is not supported.");
-    return;
-  }
-
-
-  // -----------------------------------------------
-  // 3. DISCOVERY DATABASE
-  // -----------------------------------------------
-
-  const discoveryData = {
-
-    throne: {
-      title: "THE THRONE OF DOOM",
-      description:
-        "The seat of Latverian authority. From this throne, Victor von Doom commands his kingdom and pursues a vision of absolute order."
-    },
-
-    kingdom: {
-      title: "THE KINGDOM OF LATVERIA",
-      description:
-        "A sovereign nation ruled by Doctor Doom. Latveria is more than a territory. It is the foundation of Doom's power, identity and legacy."
-    },
-
-    technology: {
-      title: "DOOM'S TECHNOLOGY",
-      description:
-        "Science, engineering and mysticism converge in Doom's creations. His technological mastery makes him one of the most formidable minds in the Marvel universe."
-    }
-
-  };
-
-
-  // -----------------------------------------------
-  // 4. SCENE MANAGEMENT
-  // -----------------------------------------------
-
-  function showScene(scene) {
-
-    entrance.classList.remove("active");
-    throneRoom.classList.remove("active");
-    revealScene.classList.remove("active");
-
-    scene.classList.add("active");
-
-  }
-
-
-  // -----------------------------------------------
-  // 5. OPEN THE THRONE ROOM
-  // -----------------------------------------------
-
-  function openExperience() {
-
-    previousOverflow = document.body.style.overflow;
-
-    document.body.style.overflow = "hidden";
-
-    experience.classList.add("active");
-    experience.setAttribute("aria-hidden", "false");
-
-    showScene(entrance);
-
-    infoPanel.classList.remove("open");
-
-    startParticles();
-
-  }
-
-  openButton.addEventListener("click", openExperience);
-
-
-  // -----------------------------------------------
-  // 6. ENTER THE KINGDOM
-  // -----------------------------------------------
-
-  enterButton.addEventListener("click", function () {
-
-    showScene(throneRoom);
-
-  });
-
-
-  // -----------------------------------------------
-  // 7. EXIT THE EXPERIENCE
-  // -----------------------------------------------
-
-  function closeExperience() {
-
-    experience.classList.remove("active");
-    experience.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = previousOverflow;
-
-    infoPanel.classList.remove("open");
-
-    stopParticles();
-
-    showScene(entrance);
-
-  }
-
-  exitButton.addEventListener("click", closeExperience);
-
-
-  // -----------------------------------------------
-  // 8. DISCOVERY SYSTEM
-  // -----------------------------------------------
-
-  const discoveryButtons = document.querySelectorAll(
-    "#doom-experience .doom-discovery"
-  );
-
-  discoveryButtons.forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-      const discoveryName = button.dataset.discovery;
-
-      const data = discoveryData[discoveryName];
-
-      if (!data) {
-        return;
-      }
-
-      // Update information panel.
-      infoTitle.textContent = data.title;
-      infoDescription.textContent = data.description;
-
-      infoPanel.classList.add("open");
-
-      // Record discovery.
-      discovered.add(discoveryName);
-
-      button.classList.add("discovered");
-
-      // Update counter.
-      if (discoveryCount) {
-
-        discoveryCount.textContent =
-          discovered.size + " / 3";
-
-      }
-
-    });
-
-  });
-
-
-  // -----------------------------------------------
-  // 9. CLOSE INFORMATION PANEL
-  // -----------------------------------------------
-
-  if (infoClose) {
-
-    infoClose.addEventListener("click", function () {
-
-      infoPanel.classList.remove("open");
-
-    });
-
-  }
-
-
-  // -----------------------------------------------
-  // 10. FINAL REVEAL
-  // -----------------------------------------------
-
-  if (revealButton) {
-
-    revealButton.addEventListener("click", function () {
-
-      showScene(revealScene);
-
-    });
-
-  }
-
-
-  // -----------------------------------------------
-  // 11. RETURN TO THRONE ROOM
-  // -----------------------------------------------
-
-  if (returnButton) {
-
-    returnButton.addEventListener("click", function () {
-
-      showScene(throneRoom);
-
-    });
-
-  }
-
-
-  // -----------------------------------------------
-  // 12. ATMOSPHERIC PARTICLES
-  // -----------------------------------------------
-
-  function resizeCanvas() {
-
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-
-    canvasWidth = window.innerWidth;
-    canvasHeight = window.innerHeight;
-
-    canvas.width = canvasWidth * ratio;
-    canvas.height = canvasHeight * ratio;
-
-    canvas.style.width = canvasWidth + "px";
-    canvas.style.height = canvasHeight + "px";
-
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
-
-  }
-
-
-  function createParticles() {
-
-    particles = [];
-
-    const particleCount = Math.min(
-      65,
-      Math.max(25, Math.floor(canvasWidth / 20))
-    );
-
-    for (let i = 0; i < particleCount; i++) {
-
-      particles.push({
-
-        x: Math.random() * canvasWidth,
-        y: Math.random() * canvasHeight,
-
-        size: Math.random() * 2 + 0.5,
-
-        speedX: (Math.random() - 0.5) * 0.35,
-        speedY: Math.random() * -0.5 - 0.1,
-
-        opacity: Math.random() * 0.5 + 0.15
-
-      });
-
-    }
-
-  }
-
-
-  function drawParticles() {
-
-    if (!experience.classList.contains("active")) {
-      return;
-    }
-
-    context.clearRect(0, 0, canvasWidth, canvasHeight);
-
-    particles.forEach(function (particle) {
-
-      particle.x += particle.speedX;
-      particle.y += particle.speedY;
-
-      // Recycle particles when they leave the screen.
-      if (particle.y < -5) {
-        particle.y = canvasHeight + 5;
-        particle.x = Math.random() * canvasWidth;
-      }
-
-      if (particle.x < -5) {
-        particle.x = canvasWidth + 5;
-      }
-
-      if (particle.x > canvasWidth + 5) {
-        particle.x = -5;
-      }
-
-      context.beginPath();
-
-      context.arc(
-        particle.x,
-        particle.y,
-        particle.size,
-        0,
-        Math.PI * 2
-      );
-
-      context.fillStyle =
-        "rgba(150, 190, 145, " + particle.opacity + ")";
-
-      context.fill();
-
-    });
-
-    animationFrame = requestAnimationFrame(drawParticles);
-
-  }
-
-
-  function startParticles() {
-
-    stopParticles();
-
-    resizeCanvas();
-    createParticles();
-
-    drawParticles();
-
-  }
-
-
-  function stopParticles() {
-
-    if (animationFrame !== null) {
-
-      cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-
-    }
-
-  }
-
-
-  // -----------------------------------------------
-  // 13. WINDOW RESIZE
-  // -----------------------------------------------
-
-  window.addEventListener("resize", function () {
-
-    if (experience.classList.contains("active")) {
-
-      resizeCanvas();
-      createParticles();
-
-    }
-
-  });
-
-
-  // -----------------------------------------------
-  // 14. ESCAPE KEY
-  // -----------------------------------------------
-
-  document.addEventListener("keydown", function (event) {
-
-    if (!experience.classList.contains("active")) {
-      return;
-    }
-
-    if (event.key === "Escape") {
-
-      if (infoPanel.classList.contains("open")) {
-
-        infoPanel.classList.remove("open");
-
-      } else {
-
-        closeExperience();
-
-      }
-
-    }
-
-  });
-
-
-  console.log("THE THRONE ROOM: SYSTEM ONLINE");
 
 })();

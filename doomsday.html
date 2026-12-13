@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AVENGERS: DOOMSDAY — The Doom Experience</title>
+
+    <link rel="stylesheet" href="doom.css" />
+
+    <script src="doom.js" defer></script>
+  </head>
+
+  <body>
+    <!-- ======================================
+         ENTRY SCREEN
+    ======================================= -->
+
+    <main id="doom-experience">
+      <div class="doom-atmosphere"></div>
+      <div class="doom-vignette"></div>
+      <div class="doom-grain"></div>
+
+      <canvas id="doom-particles"></canvas>
+
+      <!-- TOP HEADER -->
+
+      <header class="doom-header">
+        <div class="doom-brand">
+          MARVEL STUDIOS
+          <span>DOOMSDAY EXPERIENCE</span>
+        </div>
+
+        <div class="doom-chapter-indicator">CHAPTER 1 / 07</div>
+
+        <div class="doom-header-controls">
+          <button id="doom-sound" type="button">SOUND: OFF</button>
+
+          <button id="doom-exit" type="button">EXIT EXPERIENCE</button>
+        </div>
+      </header>
+
+      <!-- ======================================
+             CHAPTER 1 — THE ARRIVAL
+        ======================================= -->
+
+      <section class="doom-scene active" id="doom-scene-1">
+        <!-- BEAT 1: THE DARKNESS -->
+
+        <div class="doom-beat active" data-beat="0">
+          <div class="doom-background arrival-dark"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">THE MULTIVERSE IS CHANGING</p>
+
+            <h1 class="doom-opening-title">SOMETHING IS COMING.</h1>
+
+            <p class="doom-dialogue">
+              Something's coming. Something we may not be able to deter.
+            </p>
+
+            <div class="doom-scroll-indicator">CONTINUE</div>
+          </div>
+        </div>
+
+        <!-- BEAT 2: THE SILHOUETTE -->
+
+        <div class="doom-beat" data-beat="1">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-arrival.jpg"
+              alt="A mysterious hooded figure emerging from darkness"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay dark-overlay"></div>
+
+          <div class="doom-content left-content">
+            <p class="doom-eyebrow">A NEW POWER RISES</p>
+
+            <h2 class="doom-title">
+              THE WORLD<br />
+              WILL KNOW HIM.
+            </h2>
+
+            <p class="doom-description">
+              Beyond the collapsing realities, a figure stands untouched by
+              fear.
+            </p>
+          </div>
+        </div>
+
+        <!-- BEAT 3: THE MASK -->
+
+        <div class="doom-beat" data-beat="2">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-mask.jpg"
+              alt="Close-up of Doctor Doom's mask"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay mask-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">BEFORE THIS DAY IS DONE</p>
+
+            <h2 class="doom-title">
+              AN UNTHINKABLE<br />
+              DECISION.
+            </h2>
+
+            <p class="doom-dialogue">
+              Before this day is done, we shall be faced with an unthinkable
+              decision.
+            </p>
+
+            <h1 class="doom-character-name">
+              DOCTOR VICTOR<br />
+              VON DOOM
+            </h1>
+
+            <p class="doom-subtitle">ENTER THE WORLD OF DOOM</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             CHAPTER 2 — THE MAN BEHIND THE MASK
+        ======================================= -->
+
+      <section class="doom-scene" id="doom-scene-2">
+        <!-- BEAT 1: VICTOR -->
+
+        <div class="doom-beat" data-beat="0">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-technology.jpg"
+              alt="Victor von Doom"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay memory-overlay"></div>
+
+          <div class="doom-content left-content">
+            <p class="doom-eyebrow">BEFORE THE ARMOR</p>
+
+            <h2 class="doom-title">
+              THERE WAS<br />
+              VICTOR.
+            </h2>
+
+            <p class="doom-description">
+              A brilliant mind. A man who refused to accept the limits of the
+              world around him.
+            </p>
+          </div>
+        </div>
+
+        <!-- BEAT 2: THE MIND -->
+
+        <div class="doom-beat" data-beat="1">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-technology.jpg"
+              alt="Doom's technological world"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay dark-overlay"></div>
+
+          <div class="doom-content right-content">
+            <p class="doom-eyebrow">INTELLIGENCE WITHOUT LIMITS</p>
+
+            <h2 class="doom-title">
+              A MIND THAT<br />
+              COULD CHANGE<br />
+              EVERYTHING.
+            </h2>
+
+            <p class="doom-description">
+              Science. Technology. Knowledge beyond imagination.
+            </p>
+          </div>
+        </div>
+
+        <!-- BEAT 3: THE TRANSFORMATION -->
+
+        <div class="doom-beat" data-beat="2">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-mask.jpg"
+              alt="Doctor Doom's mask"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay heavy-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">A DIFFERENT KIND OF HERO</p>
+
+            <h2 class="doom-title">
+              HE BELIEVES<br />
+              HE CAN SAVE<br />
+              WHAT WAS LOST.
+            </h2>
+
+            <p class="doom-description">
+              To Doom, the world does not need another hero. It needs someone
+              willing to take control.
+            </p>
+
+            <p class="doom-small-note">THE MAN BEHIND THE MASK</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             CHAPTER 3 — THE POWER OF DOOM
+        ======================================= -->
+
+      <section class="doom-scene" id="doom-scene-3">
+        <!-- BEAT 1: STORMBREAKER CONFRONTATION -->
+
+        <div class="doom-beat stormbreaker-scene" data-beat="0">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-stormbreaker.jpg"
+              alt="Thor confronting Doctor Doom"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay battle-overlay"></div>
+
+          <div class="stormbreaker-stage">
+            <div class="thor-image">
+              <p class="character-label">THOR</p>
+            </div>
+
+            <div class="doom-image">
+              <p class="character-label">DOCTOR DOOM</p>
+            </div>
+
+            <div class="stormbreaker-weapon">
+              <img
+                src="assets/doom-stormbreaker.jpg"
+                alt="Stormbreaker"
+                class="stormbreaker-image"
+              />
+            </div>
+
+            <div class="green-energy"></div>
+
+            <div class="stormbreaker-impact"></div>
+          </div>
+
+          <div class="doom-content battle-dialogue">
+            <p class="doom-eyebrow">A GOD AGAINST A SOVEREIGN</p>
+
+            <p class="thor-dialogue stormbreaker-dialogue">
+              "I swear, you will beg for Hel long before I grant it!"
+            </p>
+
+            <p class="doom-dialogue stormbreaker-dialogue">
+              "Hell answers to me! For I am DOOM!"
+            </p>
+          </div>
+        </div>
+
+        <!-- BEAT 2: MAGNETO CONFRONTATION -->
+
+        <div class="doom-beat magneto-scene" data-beat="1">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-magneto.jpg"
+              alt="Magneto confronting Doctor Doom"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay battle-overlay"></div>
+
+          <div class="magneto-stage">
+            <div class="magneto-side">
+              <p class="character-label">MAGNETO</p>
+
+              <div class="magneto-energy"></div>
+            </div>
+
+            <div class="doom-side">
+              <p class="character-label">DOOM</p>
+
+              <div class="doom-magic-energy"></div>
+            </div>
+          </div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">POWER MEETS POWER</p>
+
+            <h2 class="doom-title">
+              THE MASTER<br />
+              OF MAGNETISM.
+            </h2>
+
+            <p class="doom-description">
+              Against the power of Magneto, Doom answers with something far
+              beyond technology.
+            </p>
+
+            <p class="doom-small-note">MUTANT POWER VS EMERALD SORCERY</p>
+          </div>
+        </div>
+
+        <!-- BEAT 3: SORCERER AND SOVEREIGN -->
+
+        <div class="doom-beat sorcery-scene" data-beat="2">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-sorcery.jpg"
+              alt="Doctor Doom surrounded by emerald sorcery"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay sorcery-overlay"></div>
+
+          <div class="doom-magic-runes"></div>
+
+          <div class="doom-magic-rings"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">SCIENCE IS ONLY THE BEGINNING</p>
+
+            <h2 class="doom-title">
+              THE SORCERER.<br />
+              THE SOVEREIGN.
+            </h2>
+
+            <p class="doom-description">
+              Technology is one part of his power. Ancient knowledge and emerald
+              sorcery reveal another.
+            </p>
+
+            <p class="doom-small-note">THE LATVERIAN WITCHES</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             CHAPTER 4 — THE KINGDOM OF LATVERIA
+        ======================================= -->
+
+      <section class="doom-scene" id="doom-scene-4">
+        <!-- BEAT 1: ARRIVAL IN LATVERIA -->
+
+        <div class="doom-beat" data-beat="0">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-latveria.jpg"
+              alt="The kingdom of Latveria"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay kingdom-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">BEYOND THE BORDERS OF THE KNOWN WORLD</p>
+
+            <h2 class="doom-title">LATVERIA.</h2>
+
+            <p class="doom-description">
+              A kingdom. A nation. An empire built under one name.
+            </p>
+
+            <p class="doom-small-note">WELCOME TO DOOM'S DOMAIN</p>
+          </div>
+        </div>
+
+        <!-- BEAT 2: THE THRONE ROOM -->
+
+        <div class="doom-beat" data-beat="1">
+          <div class="doom-throne-room">
+            <div class="throne-background"></div>
+
+            <div class="throne-light"></div>
+
+            <div class="doom-throne">
+              <img src="assets/doom-throne.jpg" alt="Doctor Doom's throne" />
+            </div>
+
+            <div class="throne-room-heading">
+              <p class="doom-eyebrow">THE SEAT OF POWER</p>
+
+              <h2 class="doom-title">THE THRONE ROOM</h2>
+
+              <p class="doom-description">
+                Explore the kingdom of Doctor Doom.
+              </p>
+            </div>
+
+            <!-- INTERACTIVE DISCOVERIES -->
+
+            <div class="doom-discovery-list">
+              <button
+                class="doom-discovery"
+                type="button"
+                data-title="THE THRONE"
+                data-description="The seat of Doom's authority. Every decision made here shapes the destiny of Latveria."
+              >
+                THE THRONE
+              </button>
+
+              <button
+                class="doom-discovery"
+                type="button"
+                data-title="LATVERIA"
+                data-description="A kingdom ruled by Victor von Doom. Its people, territory and future exist under his absolute authority."
+              >
+                THE KINGDOM
+              </button>
+
+              <button
+                class="doom-discovery"
+                type="button"
+                data-title="THE LATVERIAN WITCHES"
+                data-description="A mysterious connection to ancient magic and the supernatural forces surrounding Doom."
+              >
+                THE WITCHES
+              </button>
+
+              <button
+                class="doom-discovery"
+                type="button"
+                data-title="DOOM'S TECHNOLOGY"
+                data-description="Advanced inventions, scientific mastery and powerful machines form another foundation of Doom's rule."
+              >
+                TECHNOLOGY
+              </button>
+
+              <button
+                class="doom-discovery"
+                type="button"
+                data-title="DOOM'S FORCES"
+                data-description="The machines and forces that protect the kingdom and enforce the will of its sovereign."
+              >
+                THE SENTINELS
+              </button>
+            </div>
+
+            <div class="doom-discovery-count">DISCOVERED: 0 / 5</div>
+
+            <!-- DISCOVERY INFORMATION PANEL -->
+
+            <div
+              class="doom-information"
+              id="doom-information"
+              aria-hidden="true"
+            >
+              <button
+                class="doom-info-close"
+                id="doom-info-close"
+                type="button"
+                aria-label="Close information"
+              >
+                X
+              </button>
+
+              <p class="doom-eyebrow">LATVERIAN ARCHIVES</p>
+
+              <h2>DISCOVERY</h2>
+
+              <p>Explore the kingdom to uncover its secrets.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             CHAPTER 5 — THE STOLEN LIVES
+        ======================================= -->
+
+      <section class="doom-scene" id="doom-scene-5">
+        <!-- BEAT 1: THE COLLAPSE -->
+
+        <div class="doom-beat" data-beat="0">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-multiverse.jpg"
+              alt="The multiverse beginning to collapse"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay multiverse-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">REALITIES ARE COLLIDING</p>
+
+            <h2 class="doom-title">
+              THE MULTIVERSE<br />
+              IS FALLING APART.
+            </h2>
+
+            <p class="doom-description">
+              Worlds that were never meant to meet are being drawn together.
+            </p>
+          </div>
+        </div>
+
+        <!-- BEAT 2: THE UNIVERSES -->
+
+        <div class="doom-beat" data-beat="1">
+          <div class="multiverse-space">
+            <div class="multiverse-heading">
+              <p class="doom-eyebrow">THE COLLIDING REALITIES</p>
+
+              <h2 class="doom-title">WORLDS APART.</h2>
+            </div>
+
+            <div class="universe-container">
+              <button class="universe-card" type="button" data-converge>
+                <span>EARTH-616</span>
+
+                <small> THE MARVEL UNIVERSE </small>
+              </button>
+
+              <button class="universe-card" type="button" data-converge>
+                <span>EARTH-10005</span>
+
+                <small> THE X-MEN UNIVERSE </small>
+              </button>
+
+              <button class="universe-card" type="button" data-converge>
+                <span>EARTH-828</span>
+
+                <small> ANOTHER REALITY </small>
+              </button>
+
+              <button class="universe-card" type="button" data-converge>
+                <span>UNKNOWN</span>
+
+                <small> UNIDENTIFIED REALITY </small>
+              </button>
+            </div>
+
+            <div class="incursion-glow"></div>
+
+            <div class="multiverse-message">
+              <p class="doom-dialogue">
+                "All of you have lived stolen lives. But now you must give them
+                back."
+              </p>
+
+              <p class="doom-small-note">THE STOLEN LIVES</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEAT 3: THE INCURSION CONNECTION -->
+
+        <div class="doom-beat" data-beat="2">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-multiverse.jpg"
+              alt="Collapsing multiverse"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay heavy-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">UNDERSTAND THE COLLISION</p>
+
+            <h2 class="doom-title">
+              THE INCURSION<br />
+              ENGINE
+            </h2>
+
+            <p class="doom-description">
+              Discover how the collapse of realities threatens the entire
+              multiverse.
+            </p>
+
+            <a href="index.html#incursion-engine" class="doom-enter-button">
+              EXPLORE THE INCURSION ENGINE
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             CHAPTER 6 — THE DECLARATION
+        ======================================= -->
+
+      <section class="doom-scene" id="doom-scene-6">
+        <!-- BEAT 1 -->
+
+        <div class="doom-beat" data-beat="0">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-mask.jpg"
+              alt="Doctor Doom"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay declaration-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">TO THE AVENGERS</p>
+
+            <h2 class="doom-title">
+              YOU CALL<br />
+              YOURSELVES<br />
+              HEROES?
+            </h2>
+
+            <p class="doom-dialogue">
+              "Avengers, Fantastic Four, X-Men. You shall all kneel before
+              Doom."
+            </p>
+          </div>
+
+          <div class="declaration-flash"></div>
+        </div>
+
+        <!-- BEAT 2 -->
+
+        <div class="doom-beat" data-beat="1">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-arrival.jpg"
+              alt="Doctor Doom standing in darkness"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay declaration-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">TO EVERY WORLD</p>
+
+            <h2 class="doom-title">
+              GOD.<br />
+              MUTANT.<br />
+              OR MAN.
+            </h2>
+
+            <p class="doom-dialogue">
+              "You'll never be ready for what is to come."
+            </p>
+          </div>
+
+          <div class="declaration-flash"></div>
+        </div>
+
+        <!-- BEAT 3 -->
+
+        <div class="doom-beat" data-beat="2">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-mask.jpg"
+              alt="Doctor Doom's mask"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay declaration-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">THERE IS NO ESCAPE</p>
+
+            <h2 class="doom-title">
+              I AM HERE<br />
+              TO COLLECT YOU.
+            </h2>
+          </div>
+
+          <div class="declaration-flash"></div>
+        </div>
+
+        <!-- BEAT 4 -->
+
+        <div class="doom-beat" data-beat="3">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-arrival.jpg"
+              alt="Doctor Doom"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay declaration-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">THE MOMENT HAS ARRIVED</p>
+
+            <h2 class="doom-title">
+              LET'S GET<br />
+              STARTED.
+            </h2>
+          </div>
+
+          <div class="declaration-flash"></div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             CHAPTER 7 — I AM DOOM
+        ======================================= -->
+
+      <section class="doom-scene" id="doom-scene-7">
+        <!-- BEAT 1: THE FINAL REVEAL -->
+
+        <div class="doom-beat" data-beat="0">
+          <div class="doom-background final-darkness"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">THE END OF ONE ERA</p>
+
+            <h2 class="doom-title">SILENCE.</h2>
+          </div>
+        </div>
+
+        <!-- BEAT 2: DOOM EMERGES -->
+
+        <div class="doom-beat" data-beat="1">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-mask.jpg"
+              alt="Doctor Doom's mask emerging from darkness"
+              class="doom-background-image doom-final-image"
+            />
+          </div>
+
+          <div class="doom-overlay final-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">THE SOVEREIGN HAS ARRIVED</p>
+
+            <h1 class="doom-final-title">I AM DOOM.</h1>
+
+            <p class="doom-dialogue">"Hell answers to me! For I am DOOM!"</p>
+          </div>
+        </div>
+
+        <!-- BEAT 3: THE DECLARATION -->
+
+        <div class="doom-beat" data-beat="2">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-arrival.jpg"
+              alt="Doctor Doom standing before the multiverse"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay final-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <h1 class="doom-final-title">LONG LIVE DOOM.</h1>
+
+            <p class="doom-final-subtitle">
+              THE MULTIVERSE IS NO LONGER YOURS.
+            </p>
+          </div>
+        </div>
+
+        <!-- BEAT 4: RETURN TO THE MULTIVERSE -->
+
+        <div class="doom-beat" data-beat="3">
+          <div class="doom-background image-background">
+            <img
+              src="assets/doom-multiverse.jpg"
+              alt="The multiverse under Doctor Doom's rule"
+              class="doom-background-image"
+            />
+          </div>
+
+          <div class="doom-overlay final-overlay"></div>
+
+          <div class="doom-content centered-content">
+            <p class="doom-eyebrow">AVENGERS: DOOMSDAY</p>
+
+            <h1 class="doom-final-title">
+              THE DOOM<br />
+              EXPERIENCE
+            </h1>
+
+            <p class="doom-final-subtitle">
+              THE MULTIVERSE WILL NEVER BE THE SAME.
+            </p>
+
+            <button class="doom-restart-button" id="doom-restart" type="button">
+              EXPERIENCE AGAIN
+            </button>
+
+            <a href="index.html" class="doom-return-link">
+              RETURN TO MAIN WEBSITE
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================
+             BOTTOM NAVIGATION
+        ======================================= -->
+
+      <footer class="doom-navigation">
+        <button id="doom-previous" type="button" disabled>PREVIOUS</button>
+
+        <div class="doom-progress">
+          <div class="doom-progress-track">
+            <div class="doom-progress-bar"></div>
+          </div>
+
+          <span class="doom-progress-label"> THE DOOM EXPERIENCE </span>
+        </div>
+
+        <button id="doom-next-button" type="button">CONTINUE</button>
+      </footer>
+
+      <!-- OPTIONAL SOUNDTRACK -->
+
+      <audio
+        id="doom-audio"
+        src="assets/doom-theme.mp3"
+        loop
+        preload="none"
+      ></audio>
+      <audio id="doom-voice" src="assets/doom-voice.mp3" preload="auto"></audio>
+    </main>
+
+    <!-- ======================================
+         ENTRY BUTTON
+    ======================================= -->
+
+    <div id="doom-entry-screen">
+      <div class="entry-background"></div>
+
+      <div class="entry-overlay"></div>
+
+      <div class="entry-content">
+        <p class="doom-eyebrow">MARVEL STUDIOS PRESENTS</p>
+
+        <h1>
+          AVENGERS<br />
+          <span>DOOMSDAY</span>
+        </h1>
+
+        <p>THE DOOM EXPERIENCE</p>
+
+        <button id="doom-open" type="button">ENTER THE EXPERIENCE</button>
+      </div>
+    </div>
+  </body>
+</html>

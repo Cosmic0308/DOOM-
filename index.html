@@ -73,10 +73,17 @@
           <span class="ctrl-icon">🛡️</span>
           <span class="ctrl-label">SPOILER SHIELD: ON</span>
         </button>
+        <audio
+          id="doomTheme"
+          src="assets/avengers_doomsday.mp3"
+          preload="auto"
+          loop
+        ></audio>
+
         <button
           id="audio-toggle"
           class="ctrl-btn"
-          title="Toggle Web Audio Faction Soundscape"
+          title="Toggle Doomsday Theme"
           aria-pressed="false"
         >
           <span class="ctrl-icon">🔇</span>
@@ -169,7 +176,7 @@
       </section>
 
       <button type="button" id="doom-open" class="doom-trigger">
-        ENTER THE THRONE ROOM
+        <a href="doomsday.html">ENTER THE THRONE ROOM</a> 
       </button>
       <!-- SECRET TOBEY MAGUIRE / EARTH-96283 WEB-LINE ANOMALY PANEL -->
       <section
@@ -569,224 +576,6 @@
     </section>
 
     <!-- END OF INCURSION ENGINE -->
-
-    <!-- ================================================
-     THE THRONE ROOM — DOCTOR DOOM EXPERIENCE
-     Independent cinematic environment
-================================================ -->
-
-    <section id="doom-experience" aria-hidden="true">
-      <!-- ATMOSPHERE -->
-      <div class="doom-atmosphere">
-        <div class="doom-fog fog-one"></div>
-        <div class="doom-fog fog-two"></div>
-        <div class="doom-particles"></div>
-        <canvas id="doom-canvas"></canvas>
-        <div class="doom-vignette"></div>
-      </div>
-
-      <!-- TOP CONTROL BAR -->
-      <header class="doom-topbar">
-        <div class="doom-brand">
-          <span class="doom-brand-symbol">♛</span>
-          <div>
-            <strong>LATVERIA</strong>
-            <small>ROYAL DOMAIN</small>
-          </div>
-        </div>
-
-        <div class="doom-location">
-          <span class="doom-live-indicator"></span>
-          LATVERIAN ROYAL ARCHIVE
-        </div>
-
-        <button type="button" id="doom-exit">EXIT DOMAIN <span>✕</span></button>
-      </header>
-
-      <!-- ENTRANCE SCENE -->
-      <div id="doom-entrance" class="doom-scene active">
-        <div class="doom-entrance-content">
-          <div class="doom-classification">
-            KINGDOM OF LATVERIA // RESTRICTED ACCESS
-          </div>
-
-          <div class="doom-entrance-emblem">♛</div>
-
-          <h1>LATVERIA</h1>
-
-          <p>THE KINGDOM AWAITS.</p>
-
-          <div class="doom-entrance-divider"></div>
-
-          <button type="button" id="doom-enter">
-            ENTER THE KINGDOM
-            <span>›</span>
-          </button>
-
-          <div class="doom-entrance-footer">
-            YOU ARE ENTERING THE DOMAIN OF DOOM
-          </div>
-        </div>
-      </div>
-
-      <!-- MAIN THRONE ROOM -->
-      <div id="doom-throne-room" class="doom-scene">
-        <!-- ARCHITECTURE -->
-        <div class="doom-architecture">
-          <div class="doom-ceiling"></div>
-
-          <div class="doom-back-wall">
-            <div class="doom-arch arch-left"></div>
-            <div class="doom-arch arch-right"></div>
-
-            <div class="doom-window">
-              <div class="doom-window-light"></div>
-            </div>
-
-            <div class="doom-wall-emblem">♛</div>
-          </div>
-
-          <div class="doom-pillars">
-            <div class="doom-pillar pillar-left">
-              <span></span>
-            </div>
-
-            <div class="doom-pillar pillar-right">
-              <span></span>
-            </div>
-          </div>
-
-          <!-- THRONE -->
-          <div class="doom-throne-area">
-            <div class="doom-throne-light"></div>
-
-            <div class="doom-throne">
-              <div class="doom-throne-crown"></div>
-
-              <div class="doom-throne-back">
-                <span>♛</span>
-              </div>
-
-              <div class="doom-throne-seat"></div>
-
-              <div class="doom-throne-arm left"></div>
-              <div class="doom-throne-arm right"></div>
-
-              <div class="doom-throne-base"></div>
-            </div>
-
-            <div class="doom-throne-caption">THE SEAT OF POWER</div>
-          </div>
-
-          <!-- FLOOR -->
-          <div class="doom-floor">
-            <div class="doom-floor-pattern"></div>
-            <div class="doom-floor-reflection"></div>
-          </div>
-        </div>
-
-        <!-- INTERACTIVE DISCOVERY POINTS -->
-        <button
-          type="button"
-          class="doom-discovery discovery-one"
-          data-discovery="throne"
-        >
-          <span>+</span>
-          <small>THE THRONE</small>
-        </button>
-
-        <button
-          type="button"
-          class="doom-discovery discovery-two"
-          data-discovery="kingdom"
-        >
-          <span>+</span>
-          <small>THE KINGDOM</small>
-        </button>
-
-        <button
-          type="button"
-          class="doom-discovery discovery-three"
-          data-discovery="technology"
-        >
-          <span>+</span>
-          <small>TECHNOLOGY</small>
-        </button>
-
-        <!-- CHARACTER REVEAL -->
-        <div class="doom-presence">
-          <div class="doom-presence-line"></div>
-
-          <span>THE RULER OF LATVERIA</span>
-
-          <h2>DOCTOR DOOM</h2>
-
-          <p>ALL WILL BE REVEALED.</p>
-        </div>
-
-        <!-- INFORMATION PANEL -->
-        <aside id="doom-information">
-          <button
-            type="button"
-            id="doom-info-close"
-            aria-label="Close information"
-          >
-            ✕
-          </button>
-
-          <div class="doom-info-classification">LATVERIAN ARCHIVE</div>
-
-          <h2 id="doom-info-title">CLASSIFIED</h2>
-
-          <p id="doom-info-description">
-            Select an object in the throne room to investigate.
-          </p>
-        </aside>
-
-        <!-- BOTTOM NAVIGATION -->
-        <div class="doom-bottom-bar">
-          <div>
-            <small>LOCATION</small>
-            <strong>CASTLE DOOM</strong>
-          </div>
-
-          <div class="doom-discovery-counter">
-            <small>DISCOVERIES</small>
-            <strong id="doom-discovery-count">0 / 3</strong>
-          </div>
-
-          <button type="button" id="doom-reveal">
-            INITIATE FINAL REVEAL
-            <span>›</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- FINAL REVEAL -->
-      <div id="doom-reveal-scene" class="doom-scene">
-        <div class="doom-reveal-glow"></div>
-
-        <div class="doom-reveal-content">
-          <div class="doom-reveal-emblem">♛</div>
-
-          <div class="doom-reveal-classification">
-            LATVERIAN ROYAL DECLARATION
-          </div>
-
-          <h1>DOOM</h1>
-
-          <p>THE WORLD WILL KNOW HIS NAME.</p>
-
-          <div class="doom-reveal-divider"></div>
-
-          <button type="button" id="doom-return">
-            RETURN TO THE THRONE ROOM
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- END OF THE THRONE ROOM -->
 
     <footer class="site-footer">
       <p>AVENGERS: DOOMSDAY — INDIA THEATRICAL RELEASE DECEMBER 17, 2026</p>

@@ -1,0 +1,1668 @@
+
+/* =========================================
+   AVENGERS: DOOMSDAY
+   THE DOOM EXPERIENCE
+========================================= */
+
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #020303;
+    color: #ffffff;
+    font-family: 'Montserrat', Arial, sans-serif;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+button {
+    color: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #a3ff9b;
+    outline-offset: 5px;
+}
+
+:root {
+    --doom-green: #39d66b;
+    --doom-bright: #8aff91;
+    --doom-dark-green: #063d23;
+    --doom-gold: #b9a16b;
+    --doom-black: #020303;
+    --doom-white: #eeeeee;
+    --doom-font: 'Cinzel', Georgia, serif;
+}
+
+
+/* =========================================
+   2. ENTRY SCREEN
+========================================= */
+
+#doom-entry-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #020303;
+    transition: opacity 1.2s ease, visibility 1.2s ease;
+}
+
+#doom-entry-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.entry-background {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95),
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.95)
+        ),
+        url("assets/doom-arrival.jpg") center 35% / cover no-repeat;
+    filter: brightness(0.48);
+    transform: scale(1.05);
+    animation: entryZoom 18s ease-in-out infinite alternate;
+}
+
+.entry-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 10%,
+            rgba(0, 0, 0, 0.9) 100%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.8),
+            transparent 50%
+        );
+}
+
+.entry-content {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    max-width: 850px;
+    text-align: center;
+    animation: entryReveal 2s ease both;
+}
+
+.entry-content h1 {
+    margin: 25px 0;
+    font-family: var(--doom-font);
+    font-size: clamp(3rem, 9vw, 7rem);
+    line-height: 1.08;
+    letter-spacing: 5px;
+    text-shadow: 0 0 35px rgba(0, 0, 0, 0.9);
+}
+
+.entry-content h1 span {
+    color: var(--doom-green);
+    text-shadow: 0 0 30px rgba(57, 214, 107, 0.5);
+}
+
+.entry-content > p:not(.doom-eyebrow) {
+    color: #c4c4c4;
+    font-size: 0.8rem;
+    letter-spacing: 7px;
+    margin-bottom: 45px;
+}
+
+#doom-open {
+    display: inline-block;
+    padding: 17px 35px;
+    border: 1px solid rgba(138, 255, 145, 0.6);
+    background: rgba(5, 30, 17, 0.7);
+    color: white;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+#doom-open:hover {
+    background: var(--doom-dark-green);
+    box-shadow: 0 0 35px rgba(57, 214, 107, 0.4);
+    border-color: var(--doom-bright);
+    transform: translateY(-3px);
+}
+
+
+/* =========================================
+   3. MAIN EXPERIENCE
+========================================= */
+
+#doom-experience {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: #020303;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+#doom-experience.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.doom-atmosphere {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 50% 50%,
+            rgba(16, 75, 36, 0.09),
+            transparent 70%
+        );
+}
+
+.doom-vignette {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+    box-shadow: inset 0 0 180px 50px rgba(0, 0, 0, 0.75);
+}
+
+.doom-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 79;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+#doom-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   4. HEADER
+========================================= */
+
+.doom-header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100%;
+    min-height: 75px;
+    padding: 18px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.doom-brand {
+    font-family: var(--doom-font);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+}
+
+.doom-brand span {
+    display: block;
+    margin-top: 4px;
+    color: var(--doom-green);
+    font-family: 'Montserrat', Arial, sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 3px;
+}
+
+.doom-chapter-indicator {
+    color: #cccccc;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+}
+
+.doom-chapter-indicator span {
+    color: var(--doom-green);
+}
+
+.doom-header-controls {
+    display: flex;
+    gap: 20px;
+}
+
+.doom-header-controls button {
+    padding: 8px 0;
+    border: none;
+    background: transparent;
+    color: #bdbdbd;
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.doom-header-controls button:hover {
+    color: var(--doom-bright);
+}
+
+
+/* =========================================
+   5. SCENE AND BEAT SYSTEM
+========================================= */
+
+.doom-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: none;
+    overflow: hidden;
+}
+
+.doom-scene.active {
+    display: block;
+    animation: sceneFade 1.2s ease both;
+}
+
+.doom-beat {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.doom-beat.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: beatReveal 1s ease both;
+}
+
+
+/* =========================================
+   6. BACKGROUNDS AND IMAGE LAYERS
+========================================= */
+
+.doom-background {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+    background: #030604;
+}
+
+.image-background {
+    background: #020303;
+}
+
+.doom-background-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    opacity: 0.82;
+    filter: brightness(0.65) contrast(1.1);
+    animation: imageSlowZoom 22s ease-in-out infinite alternate;
+}
+
+/* Landscape image positioning */
+.landscape-image {
+    object-position: center center;
+}
+
+/* Portrait image positioning */
+.portrait-image {
+    object-position: center top;
+}
+
+/* Adjust individual images without changing the HTML */
+.doom-background-image.arrival-image {
+    object-position: center 35%;
+}
+
+.doom-background-image.mask-image {
+    object-position: center 25%;
+}
+
+.doom-background-image.latveria-image {
+    object-position: center center;
+}
+
+.doom-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+}
+
+.dark-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.9),
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.8)
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.7),
+            transparent 60%
+        );
+}
+
+.heavy-overlay {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0.2),
+            rgba(0, 0, 0, 0.9)
+        );
+}
+
+.memory-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.95),
+            rgba(0, 0, 0, 0.3),
+            rgba(0, 0, 0, 0.8)
+        );
+}
+
+.mask-overlay {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0.1),
+            rgba(0, 0, 0, 0.88)
+        );
+}
+
+.battle-overlay {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.92),
+            transparent 55%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.45),
+            transparent,
+            rgba(0, 0, 0, 0.45)
+        );
+}
+
+.kingdom-overlay {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.85),
+            transparent
+        ),
+        radial-gradient(
+            ellipse at center,
+            transparent,
+            rgba(0, 0, 0, 0.65)
+        );
+}
+
+.multiverse-overlay {
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent,
+            rgba(0, 0, 0, 0.85)
+        );
+}
+
+.sorcery-overlay {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 20, 8, 0.05),
+            rgba(0, 0, 0, 0.85)
+        );
+}
+
+.declaration-overlay {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 0.88),
+            rgba(0, 0, 0, 0.35),
+            rgba(0, 0, 0, 0.88)
+        );
+}
+
+.final-overlay {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(0, 0, 0, 0.15),
+            rgba(0, 0, 0, 0.9)
+        );
+}
+
+
+/* =========================================
+   7. TYPOGRAPHY
+========================================= */
+
+.doom-content {
+    position: relative;
+    z-index: 10;
+    width: min(85%, 1000px);
+    padding: 30px;
+}
+
+.centered-content {
+    text-align: center;
+}
+
+.left-content {
+    margin-right: auto;
+    margin-left: 8%;
+    text-align: left;
+}
+
+.right-content {
+    margin-left: auto;
+    margin-right: 8%;
+    text-align: right;
+}
+
+.doom-eyebrow {
+    margin-bottom: 25px;
+    color: var(--doom-green);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 5px;
+}
+
+.doom-title {
+    color: #f4f4f4;
+    font-family: var(--doom-font);
+    font-size: clamp(2rem, 5.5vw, 5rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 3px;
+    text-shadow: 0 5px 30px rgba(0, 0, 0, 0.9);
+}
+
+.doom-description {
+    max-width: 650px;
+    margin: 28px auto 0;
+    color: #c8c8c8;
+    font-size: clamp(0.8rem, 1.3vw, 1rem);
+    line-height: 2;
+    letter-spacing: 1px;
+}
+
+.left-content .doom-description {
+    margin-left: 0;
+}
+
+.right-content .doom-description {
+    margin-right: 0;
+}
+
+.doom-dialogue {
+    max-width: 750px;
+    margin: 35px auto 0;
+    color: #e3e3e3;
+    font-family: var(--doom-font);
+    font-size: clamp(1rem, 2vw, 1.5rem);
+    line-height: 1.8;
+    letter-spacing: 1px;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.9);
+}
+
+.doom-small-note {
+    margin-top: 35px;
+    color: var(--doom-gold);
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+}
+
+
+/* =========================================
+   8. CHAPTER 1 — THE ARRIVAL
+========================================= */
+
+.arrival-dark {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(7, 58, 27, 0.24),
+            transparent 45%
+        ),
+        #020303;
+}
+
+.doom-opening-title {
+    font-family: var(--doom-font);
+    font-size: clamp(2rem, 5vw, 4.8rem);
+    letter-spacing: 4px;
+    animation: openingTitle 3s ease both;
+}
+
+.doom-scroll-indicator {
+    margin-top: 80px;
+    color: var(--doom-green);
+    font-size: 0.6rem;
+    letter-spacing: 5px;
+    animation: pulseText 2s infinite;
+}
+
+.doom-character-name {
+    margin-top: 40px;
+    color: var(--doom-green);
+    font-family: var(--doom-font);
+    font-size: clamp(2rem, 6vw, 5rem);
+    line-height: 1.2;
+    letter-spacing: 5px;
+    text-shadow: 0 0 35px rgba(57, 214, 107, 0.4);
+}
+
+.doom-subtitle {
+    margin-top: 20px;
+    color: #cccccc;
+    font-size: 0.65rem;
+    letter-spacing: 5px;
+}
+
+
+/* =========================================
+   9. CHAPTER 3 — CHARACTER CONFRONTATION
+========================================= */
+
+.stormbreaker-stage {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.thor-image,
+.doom-image {
+    position: absolute;
+    bottom: 10%;
+    width: 30%;
+    height: 55%;
+    background-size: contain;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    filter: drop-shadow(0 0 20px rgba(0, 0, 0, 0.8));
+}
+
+/* Character cutout files */
+.thor-image {
+    left: 4%;
+    background-image: url("assets/thor-cutout.png");
+}
+
+.doom-image {
+    right: 4%;
+    background-image: url("assets/doom-cutout.png");
+}
+
+/* Character image framing */
+.thor-image {
+    background-size: contain;
+    background-position: center bottom;
+}
+
+.doom-image {
+    background-size: contain;
+    background-position: center bottom;
+}
+
+.character-label {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    color: white;
+    text-align: center;
+    font-family: var(--doom-font);
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-shadow: 0 0 15px black;
+}
+
+.stormbreaker-weapon {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: 180px;
+    height: 180px;
+    transform: translate(-50%, -50%) rotate(-25deg);
+    transition: 0.8s;
+}
+
+.stormbreaker-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 20px rgba(160, 190, 255, 0.6));
+}
+
+.stormbreaker-scene.impact .stormbreaker-weapon {
+    transform: translate(-50%, -50%) rotate(0deg) scale(0.85);
+}
+
+.stormbreaker-scene.impact {
+    animation: battleShake 0.45s ease;
+}
+
+.green-energy {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        #ffffff,
+        #7aff8b 25%,
+        #0b8d3c 55%,
+        transparent 75%
+    );
+}
+
+.green-energy.active {
+    animation: greenExplosion 1.3s ease-out;
+}
+
+.stormbreaker-impact {
+    position: absolute;
+    inset: 0;
+    background: #d9ffe1;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.stormbreaker-scene.impact .stormbreaker-impact {
+    animation: impactFlash 0.7s ease-out;
+}
+
+.battle-dialogue {
+    position: absolute;
+    bottom: 15%;
+    left: 50%;
+    width: 90%;
+    max-width: 850px;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.battle-dialogue .doom-eyebrow {
+    margin-bottom: 15px;
+}
+
+.battle-dialogue .thor-dialogue,
+.battle-dialogue .doom-dialogue {
+    margin: 12px auto;
+    padding: 8px;
+    background: rgba(0, 0, 0, 0.45);
+}
+
+.thor-dialogue {
+    color: #d7e4ff;
+    font-family: var(--doom-font);
+    font-size: clamp(0.8rem, 1.7vw, 1.2rem);
+}
+
+.stormbreaker-dialogue.doom-dialogue {
+    color: var(--doom-bright);
+    font-weight: 700;
+    text-shadow: 0 0 20px rgba(57, 214, 107, 0.65);
+}
+
+
+/* =========================================
+   10. MAGNETO CONFRONTATION
+========================================= */
+
+.magneto-stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.magneto-side,
+.doom-side {
+    position: relative;
+    width: 50%;
+    height: 100%;
+}
+
+.magneto-side {
+    background: linear-gradient(
+        120deg,
+        rgba(90, 15, 40, 0.25),
+        transparent
+    );
+}
+
+.doom-side {
+    background: linear-gradient(
+        240deg,
+        rgba(0, 90, 40, 0.25),
+        transparent
+    );
+}
+
+.magneto-energy,
+.doom-magic-energy {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.magneto-energy {
+    border: 2px solid rgba(255, 50, 100, 0.5);
+    box-shadow: 0 0 40px rgba(255, 20, 90, 0.3);
+    animation: energyRotate 8s linear infinite;
+}
+
+.doom-magic-energy {
+    border: 2px solid rgba(57, 214, 107, 0.7);
+    box-shadow: 0 0 45px rgba(57, 214, 107, 0.45);
+    animation: energyRotate 5s linear infinite reverse;
+}
+
+
+/* =========================================
+   11. SORCERY
+========================================= */
+
+.doom-magic-runes {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(57, 214, 107, 0.4);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow:
+        0 0 30px rgba(57, 214, 107, 0.2),
+        inset 0 0 30px rgba(57, 214, 107, 0.2);
+    animation: energyRotate 25s linear infinite;
+    pointer-events: none;
+}
+
+.doom-magic-rings {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 380px;
+    height: 380px;
+    border: 1px dashed rgba(138, 255, 145, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: energyRotate 35s linear infinite reverse;
+    pointer-events: none;
+}
+
+
+/* =========================================
+   12. CHAPTER 4 — LATVERIA
+========================================= */
+
+.doom-throne-room {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.4),
+            rgba(0, 0, 0, 0.9)
+        ),
+        url("assets/doom-latveria.jpg") center / cover no-repeat;
+}
+
+.throne-background {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(
+            ellipse at 50% 35%,
+            rgba(40, 110, 55, 0.22),
+            transparent 55%
+        ),
+        linear-gradient(
+            0deg,
+            rgba(0, 0, 0, 0.85),
+            transparent
+        );
+}
+
+.throne-light {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(
+        transparent,
+        rgba(138, 255, 145, 0.15),
+        transparent
+    );
+    box-shadow: 0 0 80px 25px rgba(57, 214, 107, 0.08);
+}
+
+.doom-throne {
+    position: absolute;
+    top: 28%;
+    left: 50%;
+    width: 28%;
+    height: 48%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.doom-throne img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    filter: drop-shadow(0 0 30px rgba(57, 214, 107, 0.2));
+}
+
+.throne-room-heading {
+    position: absolute;
+    top: 13%;
+    left: 50%;
+    width: 90%;
+    transform: translateX(-50%);
+    text-align: center;
+}
+
+.throne-room-heading .doom-eyebrow {
+    margin-bottom: 10px;
+}
+
+.throne-room-heading .doom-title {
+    font-size: clamp(1.5rem, 3vw, 3rem);
+}
+
+.throne-room-heading .doom-description {
+    margin-top: 10px;
+}
+
+.doom-discovery-list {
+    position: absolute;
+    right: 5%;
+    bottom: 14%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 210px;
+}
+
+.doom-discovery {
+    padding: 13px 15px;
+    border: 1px solid rgba(138, 255, 145, 0.3);
+    background: rgba(0, 0, 0, 0.72);
+    color: #e0e0e0;
+    text-align: left;
+    font-size: 0.62rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.35s;
+}
+
+.doom-discovery:hover,
+.doom-discovery.discovered {
+    border-color: var(--doom-bright);
+    background: rgba(5, 65, 29, 0.8);
+    color: var(--doom-bright);
+    box-shadow: 0 0 20px rgba(57, 214, 107, 0.18);
+    transform: translateX(-5px);
+}
+
+.doom-discovery-count {
+    position: absolute;
+    right: 5%;
+    bottom: 7%;
+    color: var(--doom-green);
+    font-size: 0.62rem;
+    letter-spacing: 3px;
+}
+
+.doom-information {
+    position: absolute;
+    top: 50%;
+    left: 5%;
+    z-index: 20;
+    width: min(380px, 85%);
+    padding: 35px;
+    background: rgba(2, 12, 6, 0.95);
+    border: 1px solid rgba(138, 255, 145, 0.45);
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-20px, -50%);
+    transition: 0.4s;
+}
+
+.doom-information.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+}
+
+.doom-information h2 {
+    margin: 15px 0;
+    font-family: var(--doom-font);
+    color: var(--doom-bright);
+    font-size: 1.5rem;
+}
+
+.doom-information p:last-child {
+    color: #cccccc;
+    font-size: 0.8rem;
+    line-height: 1.8;
+}
+
+.doom-info-close {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+
+/* =========================================
+   13. CHAPTER 5 — MULTIVERSE
+========================================= */
+
+.multiverse-space {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(20, 60, 40, 0.25),
+            transparent 55%
+        ),
+        #020303;
+}
+
+.multiverse-heading {
+    position: absolute;
+    top: 13%;
+    text-align: center;
+}
+
+.multiverse-heading .doom-title {
+    font-size: clamp(1.8rem, 4vw, 3.5rem);
+}
+
+.universe-container {
+    position: relative;
+    z-index: 3;
+    width: 85%;
+    max-width: 1050px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    perspective: 1000px;
+}
+
+.universe-card {
+    min-height: 180px;
+    padding: 20px 12px;
+    border: 1px solid rgba(138, 255, 145, 0.25);
+    background: linear-gradient(
+        145deg,
+        rgba(8, 35, 22, 0.85),
+        rgba(0, 0, 0, 0.85)
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 15px;
+    color: white;
+    cursor: pointer;
+    transition: 0.5s;
+    transform-style: preserve-3d;
+}
+
+.universe-card span {
+    font-family: var(--doom-font);
+    font-size: 1.05rem;
+    color: var(--doom-bright);
+    letter-spacing: 2px;
+}
+
+.universe-card small {
+    color: #bdbdbd;
+    font-size: 0.55rem;
+    letter-spacing: 2px;
+}
+
+.universe-card:hover {
+    transform: translateY(-12px) rotateY(5deg);
+    border-color: var(--doom-green);
+    box-shadow: 0 0 35px rgba(57, 214, 107, 0.2);
+}
+
+.universe-container.converging .universe-card {
+    transform: scale(0.85) translateY(25px);
+    opacity: 0.55;
+}
+
+.universe-container.converging .universe-card:hover {
+    transform: scale(0.9) translateY(10px);
+    opacity: 1;
+}
+
+.incursion-glow {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    z-index: 1;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--doom-green);
+    opacity: 0;
+    transform: translate(-50%, -50%);
+}
+
+.multiverse-space.converging .incursion-glow {
+    animation: incursionPulse 1.8s ease-out infinite;
+}
+
+.multiverse-message {
+    position: absolute;
+    bottom: 9%;
+    width: 90%;
+    text-align: center;
+}
+
+.multiverse-message .doom-dialogue {
+    font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+}
+
+
+/* =========================================
+   14. CHAPTER 6 — DECLARATION
+========================================= */
+
+.declaration-flash {
+    position: absolute;
+    inset: 0;
+    z-index: 50;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.doom-scene#doom-scene-6 .doom-beat.active .declaration-flash {
+    animation: declarationFlash 1s ease;
+}
+
+
+/* =========================================
+   15. CHAPTER 7 — FINAL SCENE
+========================================= */
+
+.final-darkness {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(4, 55, 22, 0.2),
+            transparent 55%
+        ),
+        #010202;
+}
+
+.doom-final-image {
+    filter: brightness(0.75) contrast(1.2);
+}
+
+.doom-final-title {
+    color: var(--doom-bright);
+    font-family: var(--doom-font);
+    font-size: clamp(3rem, 9vw, 8rem);
+    font-weight: 700;
+    letter-spacing: 7px;
+    text-shadow:
+        0 0 15px rgba(57, 214, 107, 0.7),
+        0 0 55px rgba(57, 214, 107, 0.4);
+}
+
+.doom-final-subtitle {
+    margin-top: 30px;
+    color: white;
+    font-size: clamp(0.65rem, 1.3vw, 0.9rem);
+    letter-spacing: 5px;
+    line-height: 2;
+}
+
+.doom-restart-button {
+    margin-top: 45px;
+    padding: 16px 30px;
+    border: 1px solid var(--doom-green);
+    background: rgba(0, 30, 12, 0.8);
+    color: white;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.doom-restart-button:hover {
+    background: var(--doom-dark-green);
+    box-shadow: 0 0 30px rgba(57, 214, 107, 0.4);
+}
+
+.doom-return-link {
+    display: block;
+    width: fit-content;
+    margin: 25px auto 0;
+    color: #bbbbbb;
+    text-decoration: none;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    transition: 0.3s;
+}
+
+.doom-return-link:hover {
+    color: var(--doom-bright);
+}
+
+
+/* =========================================
+   16. BOTTOM NAVIGATION
+========================================= */
+
+.doom-navigation {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+    min-height: 90px;
+    padding: 15px 4%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.95), transparent);
+}
+
+.doom-navigation > button {
+    min-width: 110px;
+    padding: 12px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(0, 0, 0, 0.5);
+    color: #dddddd;
+    font-size: 0.58rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.doom-navigation > button:hover:not(:disabled) {
+    border-color: var(--doom-green);
+    color: var(--doom-bright);
+    box-shadow: 0 0 15px rgba(57, 214, 107, 0.2);
+}
+
+.doom-navigation > button:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+}
+
+.doom-progress {
+    flex: 1;
+    max-width: 450px;
+    text-align: center;
+}
+
+.doom-progress-track {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.doom-progress-bar {
+    width: 0;
+    height: 100%;
+    background: var(--doom-green);
+    box-shadow: 0 0 12px var(--doom-green);
+    transition: width 0.5s ease;
+}
+
+.doom-progress-label {
+    display: block;
+    margin-top: 10px;
+    color: #999999;
+    font-size: 0.5rem;
+    letter-spacing: 3px;
+}
+
+
+/* =========================================
+   17. ANIMATIONS
+========================================= */
+
+@keyframes sceneFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes beatReveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes entryReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes entryZoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.16); }
+}
+
+@keyframes imageSlowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes openingTitle {
+    from {
+        opacity: 0;
+        letter-spacing: 12px;
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        letter-spacing: 4px;
+        filter: blur(0);
+    }
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+}
+
+@keyframes battleShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+}
+
+@keyframes greenExplosion {
+    0% {
+        width: 30px;
+        height: 30px;
+        opacity: 1;
+    }
+    100% {
+        width: 500px;
+        height: 500px;
+        opacity: 0;
+    }
+}
+
+@keyframes impactFlash {
+    0% { opacity: 0; }
+    20% { opacity: 0.6; }
+    100% { opacity: 0; }
+}
+
+@keyframes energyRotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes incursionPulse {
+    0% {
+        width: 20px;
+        height: 20px;
+        opacity: 0.8;
+        box-shadow: 0 0 20px 10px rgba(57, 214, 107, 0.5);
+    }
+    100% {
+        width: 500px;
+        height: 500px;
+        opacity: 0;
+        box-shadow: 0 0 100px 60px rgba(57, 214, 107, 0.1);
+    }
+}
+
+@keyframes declarationFlash {
+    0% { opacity: 0; }
+    15% { opacity: 0.25; }
+    100% { opacity: 0; }
+}
+
+
+/* =========================================
+   18. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .doom-header {
+        padding: 15px 3%;
+    }
+
+    .doom-brand {
+        font-size: 0.6rem;
+    }
+
+    .doom-chapter-indicator {
+        font-size: 0.55rem;
+        letter-spacing: 1px;
+    }
+
+    .doom-header-controls {
+        gap: 10px;
+    }
+
+    .doom-header-controls button {
+        font-size: 0.48rem;
+        letter-spacing: 1px;
+    }
+
+    .universe-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        width: 90%;
+    }
+
+    .universe-card {
+        min-height: 110px;
+    }
+
+    .universe-card span {
+        font-size: 0.8rem;
+    }
+
+    .doom-discovery-list {
+        right: 3%;
+        width: 175px;
+    }
+
+    .doom-throne {
+        width: 38%;
+    }
+
+    .doom-navigation {
+        min-height: 75px;
+        padding: 10px 3%;
+    }
+
+    .doom-navigation > button {
+        min-width: 85px;
+        font-size: 0.48rem;
+    }
+
+    .thor-image,
+    .doom-image {
+        width: 34%;
+        height: 48%;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .doom-header {
+        flex-wrap: wrap;
+        min-height: 85px;
+    }
+
+    .doom-brand {
+        font-size: 0.52rem;
+    }
+
+    .doom-header-controls {
+        gap: 10px;
+    }
+
+    .doom-content {
+        width: 95%;
+        padding: 15px;
+    }
+
+    .left-content,
+    .right-content {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .doom-description {
+        line-height: 1.7;
+    }
+
+    .doom-scroll-indicator {
+        margin-top: 45px;
+    }
+
+    .doom-throne {
+        top: 30%;
+        width: 45%;
+        height: 35%;
+    }
+
+    .throne-room-heading {
+        top: 16%;
+    }
+
+    .doom-discovery-list {
+        right: 3%;
+        bottom: 12%;
+        width: 155px;
+        gap: 5px;
+    }
+
+    .doom-discovery {
+        padding: 9px;
+        font-size: 0.48rem;
+    }
+
+    .doom-discovery-count {
+        right: 3%;
+        bottom: 5%;
+        font-size: 0.48rem;
+    }
+
+    .doom-information {
+        left: 3%;
+        width: 55%;
+        padding: 20px;
+    }
+
+    .doom-information h2 {
+        font-size: 1rem;
+    }
+
+    .doom-information p:last-child {
+        font-size: 0.65rem;
+    }
+
+    .universe-card {
+        min-height: 100px;
+        padding: 10px;
+    }
+
+    .universe-card span {
+        font-size: 0.65rem;
+    }
+
+    .universe-card small {
+        font-size: 0.42rem;
+    }
+
+    .stormbreaker-weapon {
+        width: 100px;
+        height: 100px;
+    }
+
+    .battle-dialogue {
+        bottom: 13%;
+    }
+
+    .thor-image,
+    .doom-image {
+        bottom: 24%;
+        width: 42%;
+        height: 38%;
+    }
+
+    .thor-image {
+        left: 0;
+    }
+
+    .doom-image {
+        right: 0;
+    }
+
+    .doom-navigation {
+        gap: 8px;
+    }
+
+    .doom-navigation > button {
+        min-width: 65px;
+        padding: 10px 5px;
+        font-size: 0.42rem;
+    }
+
+    .doom-progress-label {
+        font-size: 0.4rem;
+        letter-spacing: 1px;
+    }
+
+    .doom-brand span {
+        letter-spacing: 1px;
+    }
+}
+
+
+/* =========================================
+   19. ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
+
+
+#doom-home-button {
+    position: fixed;
+    top: 22px;
+    left: 25px;
+    z-index: 1000;
+    color: #c8c8c8;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding: 12px 18px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.65);
+    transition: 0.3s;
+}
+
+#doom-home-button:hover {
+    color: #00ff75;
+    border-color: #00ff75;
+}
