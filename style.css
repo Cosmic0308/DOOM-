@@ -1,10 +1,9 @@
 /* ==========================================================================
-   AVENGERS: DOOMSDAY (INDIA PREMIERE — DEC 17, 2026)
-   Strict Faction-Isolated Theme Architecture + Name-Driven Pass Styling
+   AVENGERS: DOOMSDAY
+   RESPONSIVE CSS — DESKTOP PRESERVED
    ========================================================================== */
 
 :root {
-  /* Default: Doctor Doom — Strictly Pure Doom Green (Zero Gold Bleed) */
   --bg-deep: #030b07;
   --bg-surface: #06150e;
   --bg-elevated: #0a2116;
@@ -22,7 +21,8 @@
   --font-mono: "Share Tech Mono", monospace;
 }
 
-/* FACTION 1: DOCTOR DOOM (Strictly Pure Doom Green) */
+/* FACTIONS */
+
 html[data-faction="doom"] {
   --bg-deep: #030b07;
   --bg-surface: #06160e;
@@ -38,7 +38,6 @@ html[data-faction="doom"] {
   --font-display: "Cinzel", serif;
 }
 
-/* FACTION 2: THE AVENGERS & ALLIES (Earth-616) */
 html[data-faction="avengers"] {
   --bg-deep: #050811;
   --bg-surface: #0b1224;
@@ -54,7 +53,6 @@ html[data-faction="avengers"] {
   --font-display: "Orbitron", sans-serif;
 }
 
-/* FACTION 3: THE X-MEN (Earth-10005) */
 html[data-faction="xmen"] {
   --bg-deep: #0c0704;
   --bg-surface: #180e08;
@@ -70,7 +68,6 @@ html[data-faction="xmen"] {
   --font-display: "Orbitron", sans-serif;
 }
 
-/* FACTION 4: FANTASTIC FOUR (Earth-828) */
 html[data-faction="f4"] {
   --bg-deep: #040912;
   --bg-surface: #081426;
@@ -86,12 +83,13 @@ html[data-faction="f4"] {
   --font-display: "Orbitron", sans-serif;
 }
 
-/* Optional Secret Earth-96283 Web-Line Mood */
 html.web-mood-active {
   --accent-bright: #f43f5e;
   --foil-tint: rgba(244, 63, 94, 0.28);
   --border-color: rgba(244, 63, 94, 0.55);
 }
+
+/* GLOBAL */
 
 *,
 *::before,
@@ -102,7 +100,7 @@ html.web-mood-active {
 }
 
 body {
-  background-color: var(--bg-deep);
+  background: var(--bg-deep);
   color: var(--text-main);
   font-family: var(--font-body);
   min-height: 100vh;
@@ -111,31 +109,31 @@ body {
   line-height: 1.5;
 }
 
-#fx-canvas {
+#fx-canvas,
+.scanline-overlay {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
+}
+
+#fx-canvas {
   z-index: 0;
 }
 
 .scanline-overlay {
-  position: fixed;
-  inset: 0;
+  z-index: 1;
   background: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 3px,
     rgba(0, 0, 0, 0.14) 4px
   );
-  pointer-events: none;
-  z-index: 1;
 }
 
-/* ==========================================================================
-     TOP NAVBAR (EXCLUSIVE FACTION SWITCHER)
-     ========================================================================== */
+/* NAVBAR */
+
 .top-navbar {
   position: sticky;
   top: 0;
@@ -206,14 +204,13 @@ body {
   opacity: 0.55;
 }
 
-.faction-btn:hover {
+.faction-btn:hover,
+.faction-btn.active {
   color: var(--text-main);
   background: var(--accent-dim);
 }
 
 .faction-btn.active {
-  background: var(--accent-dim);
-  color: var(--text-main);
   border-color: var(--accent-primary);
   box-shadow: 0 0 16px var(--accent-dim);
 }
@@ -265,9 +262,8 @@ body {
   transform: scale(1.12);
 }
 
-/* ==========================================================================
-     MAIN SHELL & HERO + INDIA DOOMSDAY CLOCK
-     ========================================================================== */
+/* MAIN SHELL */
+
 .main-shell {
   position: relative;
   z-index: 2;
@@ -324,7 +320,7 @@ html[data-faction="f4"] .hero-emblem-stage svg {
 @keyframes sovereignFloat {
   0%,
   100% {
-    transform: translateY(0px) scale(1);
+    transform: translateY(0) scale(1);
   }
   50% {
     transform: translateY(-8px) scale(1.02);
@@ -390,7 +386,6 @@ html[data-faction="f4"] .hero-emblem-stage svg {
   margin-bottom: 1.4rem;
 }
 
-/* Countdown Clock */
 .clock-module {
   background: rgba(0, 0, 0, 0.55);
   border: 1px solid var(--border-color);
@@ -424,6 +419,7 @@ html[data-faction="f4"] .hero-emblem-stage svg {
 
 .clock-cell {
   flex: 1;
+  min-width: 0;
   background: var(--bg-elevated);
   border: 1px solid var(--border-color);
   border-radius: 6px;
@@ -515,9 +511,8 @@ html[data-faction="f4"] .hero-emblem-stage svg {
   margin-left: auto;
 }
 
-/* ==========================================================================
-     SPOILER SHIELD BLUR PROTOCOL
-     ========================================================================== */
+/* SPOILER SHIELD */
+
 body.spoiler-shield-on .spoiler-sensitive {
   filter: blur(6px);
   user-select: none;
@@ -529,9 +524,8 @@ body.spoiler-shield-on .spoiler-sensitive:hover {
   filter: blur(3px);
 }
 
-/* ==========================================================================
-     SECRET TOBEY MAGUIRE WEB-LINE ANOMALY PANEL
-     ========================================================================== */
+/* SECRET PANEL */
+
 .secret-panel {
   background: linear-gradient(135deg, #19070d, #090d16);
   border: 1px solid #f43f5e;
@@ -579,12 +573,11 @@ body.spoiler-shield-on .spoiler-sensitive:hover {
 
 .action-btn.primary {
   background: #e11d48;
-  color: #fff;
+  color: white;
 }
 
-/* ==========================================================================
-     SECTION HEADINGS, CHARACTER SPOTLIGHT & TEAM MEMBERS ROSTER
-     ========================================================================== */
+/* SECTIONS */
+
 .section-header {
   margin-bottom: 1.35rem;
 }
@@ -776,9 +769,8 @@ html[data-faction="f4"] .roster-card {
   color: var(--text-muted);
 }
 
-/* ==========================================================================
-     POSTER SECTION (FACTION-ISOLATED)
-     ========================================================================== */
+/* POSTERS */
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -843,9 +835,8 @@ html[data-faction="f4"] .roster-card {
   color: var(--text-muted);
 }
 
-/* ==========================================================================
-     EMBEDDED OFFICIAL FINAL TRAILER (16:9 RESPONSIVE + FALLBACK)
-     ========================================================================== */
+/* TRAILER */
+
 .trailer-frame-outer {
   background: var(--bg-surface);
   border: 1px solid var(--border-color);
@@ -892,9 +883,8 @@ html[data-faction="f4"] .roster-card {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-     NAME-ONLY PASS WORKBENCH + HOLOGRAPHIC FOIL SHEEN
-     ========================================================================== */
+/* PASS WORKBENCH */
+
 .pass-workbench {
   display: grid;
   grid-template-columns: 340px 1fr;
@@ -973,7 +963,7 @@ html[data-faction="f4"] .roster-card {
   position: relative;
   width: 100%;
   max-width: 680px;
-  aspect-ratio: 1200 / 540;
+  aspect-ratio: 1200/540;
   transition: transform 0.14s ease-out;
   transform-style: preserve-3d;
   filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.75));
@@ -1008,9 +998,8 @@ html[data-faction="f4"] .roster-card {
   display: block;
 }
 
-/* ==========================================================================
-     FOOTER & RESPONSIVE BREAKPOINTS
-     ========================================================================== */
+/* FOOTER */
+
 .site-footer {
   position: relative;
   z-index: 2;
@@ -1034,1060 +1023,746 @@ html[data-faction="f4"] .roster-card {
   border-radius: 3px;
 }
 
-@media (max-width: 920px) {
-  .hero-section,
-  .pass-workbench,
-  .character-spotlight-card {
-    grid-template-columns: 1fr;
-  }
-
-  .spotlight-media {
-    width: 100%;
-    height: 190px;
-  }
-
-  .hero-emblem-stage {
-    min-height: 200px;
-  }
-}
-
-
-/* =====================================================
-   THE INCURSION ENGINE — CINEMATIC VISUAL SYSTEM
-   Fully isolated styles
-===================================================== */
+/* ==========================================================================
+     INCURSION ENGINE — ORIGINAL DESKTOP DESIGN
+     ========================================================================== */
 
 .incursion-scene,
 .incursion-scene * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 .incursion-scene {
-    --inc-cyan: #70d8ff;
-    --inc-blue: #2879c9;
-    --inc-muted: #829bb8;
-    --inc-panel: rgba(5, 13, 27, 0.78);
-    --inc-border: rgba(112, 190, 255, 0.2);
+  --inc-cyan: #70d8ff;
+  --inc-blue: #2879c9;
+  --inc-muted: #829bb8;
+  --inc-panel: rgba(5, 13, 27, 0.78);
+  --inc-border: rgba(112, 190, 255, 0.2);
 
-    position: fixed;
-    inset: 0;
-    z-index: 999999;
-    display: none;
-    flex-direction: column;
-    overflow: hidden;
-    isolation: isolate;
-    color: #eaf5ff;
-    background: #02050c;
-    font-family: Arial, Helvetica, sans-serif;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  display: none;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: auto;
+  isolation: isolate;
+  color: #eaf5ff;
+  background: #02050c;
+  font-family: Arial, Helvetica, sans-serif;
+  height: 100vh;
+  min-height: 100vh;
+  scroll-behavior: smooth;
 }
 
 .incursion-scene.active {
-    display: flex;
-    animation: incOpen 0.7s ease both;
+  display: flex;
+  animation: incOpen 0.7s ease both;
 }
 
 @keyframes incOpen {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
-/* =====================================================
-   1. SPACE ENVIRONMENT
-===================================================== */
+/* BACKGROUND */
 
 .incursion-universe-bg {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 50% 48%, #101f38 0%, transparent 48%),
-        radial-gradient(ellipse at 15% 80%, #0c1b34 0%, transparent 40%),
-        #02050c;
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 48%, #101f38 0%, transparent 48%),
+    radial-gradient(ellipse at 15% 80%, #0c1b34 0%, transparent 40%), #02050c;
 }
 
 .incursion-nebula {
-    position: absolute;
-    width: 75vw;
-    height: 75vw;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.16;
-    pointer-events: none;
-    animation: nebulaDrift 22s ease-in-out infinite alternate;
+  position: absolute;
+  width: 75vw;
+  height: 75vw;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.16;
+  pointer-events: none;
+  animation: nebulaDrift 22s ease-in-out infinite alternate;
 }
 
 .incursion-nebula.nebula-one {
-    top: -45%;
-    left: -20%;
-    background: #1264a0;
+  top: -45%;
+  left: -20%;
+  background: #1264a0;
 }
 
 .incursion-nebula.nebula-two {
-    right: -25%;
-    bottom: -55%;
-    background: #713b9c;
-    animation-delay: -8s;
+  right: -25%;
+  bottom: -55%;
+  background: #713b9c;
+  animation-delay: -8s;
 }
 
 @keyframes nebulaDrift {
-    from { transform: translate(-2%, -1%) scale(1); }
-    to { transform: translate(5%, 4%) scale(1.15); }
+  from {
+    transform: translate(-2%, -1%) scale(1);
+  }
+  to {
+    transform: translate(5%, 4%) scale(1.15);
+  }
 }
 
 .incursion-starfield {
-    position: absolute;
-    inset: 0;
-    opacity: 0.7;
-    background-image:
-        radial-gradient(1px 1px at 5% 15%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 18% 75%, #fff 98%, transparent),
-        radial-gradient(2px 2px at 35% 22%, #c9e8ff 98%, transparent),
-        radial-gradient(1px 1px at 48% 84%, #fff 98%, transparent),
-        radial-gradient(2px 2px at 67% 13%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 82% 66%, #fff 98%, transparent),
-        radial-gradient(1px 1px at 93% 32%, #fff 98%, transparent);
-    background-size: 320px 270px;
-    animation: starDrift 100s linear infinite;
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+  background-image: radial-gradient(1px 1px at 5% 15%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 18% 75%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 35% 22%, #c9e8ff 98%, transparent),
+    radial-gradient(1px 1px at 48% 84%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 67% 13%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 82% 66%, #fff 98%, transparent),
+    radial-gradient(1px 1px at 93% 32%, #fff 98%, transparent);
+  background-size: 320px 270px;
+  animation: starDrift 100s linear infinite;
 }
 
 @keyframes starDrift {
-    from { transform: translateY(0); }
-    to { transform: translateY(-270px); }
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-270px);
+  }
 }
 
 .incursion-grid {
-    position: absolute;
-    inset: 0;
-    opacity: 0.07;
-    background-image:
-        linear-gradient(rgba(100, 180, 255, 0.2) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(100, 180, 255, 0.2) 1px, transparent 1px);
-    background-size: 70px 70px;
-    mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+  position: absolute;
+  inset: 0;
+  opacity: 0.07;
+  background-image: linear-gradient(
+      rgba(100, 180, 255, 0.2) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(100, 180, 255, 0.2) 1px, transparent 1px);
+  background-size: 70px 70px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 75%);
 }
 
 .incursion-vignette {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse, transparent 35%, rgba(0, 0, 0, 0.75) 100%);
-    pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse,
+    transparent 35%,
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  pointer-events: none;
 }
 
-/* =====================================================
-   2. TOP BAR
-===================================================== */
+/* TOPBAR */
 
 .incursion-topbar {
-    position: relative;
-    z-index: 5;
-    min-height: 68px;
-    padding: 0 3.5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--inc-border);
-    background: rgba(2, 7, 17, 0.7);
-    backdrop-filter: blur(15px);
+  position: relative;
+  z-index: 5;
+  min-height: 68px;
+  flex-shrink: 0;
+  padding: 0 3.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--inc-border);
+  background: rgba(2, 7, 17, 0.7);
+  backdrop-filter: blur(15px);
 }
 
 .incursion-system-brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .incursion-symbol {
-    color: var(--inc-cyan);
-    font-size: 29px;
-    text-shadow: 0 0 15px var(--inc-blue);
+  color: var(--inc-cyan);
+  font-size: 29px;
+  text-shadow: 0 0 15px var(--inc-blue);
 }
 
 .incursion-system-brand strong,
 .incursion-system-brand small {
-    display: block;
+  display: block;
 }
 
 .incursion-system-brand strong {
-    font-size: 10px;
-    letter-spacing: 2px;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .incursion-system-brand small {
-    margin-top: 5px;
-    color: var(--inc-muted);
-    font-size: 8px;
-    letter-spacing: 2px;
+  margin-top: 5px;
+  color: var(--inc-muted);
+  font-size: 8px;
+  letter-spacing: 2px;
 }
 
 .incursion-system-status {
-    color: #9db4cd;
-    font-size: 9px;
-    letter-spacing: 2px;
+  color: #9db4cd;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
 .status-light,
 .command-status-light {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    margin-right: 8px;
-    border-radius: 50%;
-    background: #65e6b5;
-    box-shadow: 0 0 12px #65e6b5;
-    animation: statusPulse 2s infinite;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #65e6b5;
+  box-shadow: 0 0 12px #65e6b5;
+  animation: statusPulse 2s infinite;
 }
 
 @keyframes statusPulse {
-    50% { opacity: 0.35; }
+  50% {
+    opacity: 0.35;
+  }
 }
 
 .incursion-exit {
-    padding: 11px 15px;
-    color: #b7c9dc;
-    background: transparent;
-    border: 1px solid var(--inc-border);
-    font-size: 9px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s;
+  padding: 11px 15px;
+  color: #b7c9dc;
+  background: transparent;
+  border: 1px solid var(--inc-border);
+  font-size: 9px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .incursion-exit:hover {
-    color: white;
-    border-color: var(--inc-cyan);
-    box-shadow: 0 0 18px rgba(80, 175, 255, 0.15);
+  color: white;
+  border-color: var(--inc-cyan);
+  box-shadow: 0 0 18px rgba(80, 175, 255, 0.15);
 }
 
-/* =====================================================
-   3. INTRODUCTION
-===================================================== */
+/* INTRO */
 
 .incursion-intro {
-    position: relative;
-    z-index: 2;
-    flex-shrink: 0;
-    text-align: center;
-    padding: 23px 15px 15px;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  text-align: center;
+  padding: 23px 15px 15px;
 }
 
 .incursion-classification {
-    color: #73b9e9;
-    font-size: 8px;
-    letter-spacing: 4px;
+  color: #73b9e9;
+  font-size: 8px;
+  letter-spacing: 4px;
 }
 
 .incursion-intro h1 {
-    margin: 12px 0 8px;
-    color: #eff8ff;
-    font-size: clamp(27px, 3.5vw, 49px);
-    font-weight: 300;
-    letter-spacing: 7px;
-    text-shadow: 0 0 35px rgba(72, 163, 255, 0.22);
+  margin: 12px 0 8px;
+  color: #eff8ff;
+  font-size: clamp(27px, 3.5vw, 49px);
+  font-weight: 300;
+  letter-spacing: 7px;
+  text-shadow: 0 0 35px rgba(72, 163, 255, 0.22);
 }
 
 .incursion-intro h1 span {
-    color: #83d9ff;
+  color: #83d9ff;
 }
 
 .incursion-intro > p {
-    margin: 0;
-    color: #819dbb;
-    font-size: 9px;
-    letter-spacing: 5px;
+  margin: 0;
+  color: #819dbb;
+  font-size: 9px;
+  letter-spacing: 5px;
 }
 
 .incursion-title-line {
-    width: 95px;
-    height: 1px;
-    margin: 17px auto 0;
-    background: linear-gradient(90deg, transparent, #5dc7ff, transparent);
-    box-shadow: 0 0 12px #398ecb;
+  width: 95px;
+  height: 1px;
+  margin: 17px auto 0;
+  background: linear-gradient(90deg, transparent, #5dc7ff, transparent);
+  box-shadow: 0 0 12px #398ecb;
 }
 
-/* =====================================================
-   4. MAIN LAYOUT
-===================================================== */
+/* EXPERIENCE LAYOUT */
 
 .incursion-experience {
-    position: relative;
-    z-index: 2;
-    flex: 1;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: minmax(175px, 0.75fr) minmax(300px, 2fr) minmax(230px, 0.9fr);
-    gap: 22px;
-    align-items: stretch;
-    padding: 12px 3.5% 20px;
+  position: relative;
+  z-index: 2;
+  flex: 1 0 430px;
+  min-height: 430px;
+  display: grid;
+  grid-template-columns: minmax(175px, 0.75fr) minmax(300px, 2fr) minmax(
+      230px,
+      0.9fr
+    );
+  gap: 22px;
+  align-items: stretch;
+  padding: 12px 3.5% 20px;
 }
 
-/* =====================================================
-   5. LEFT SIDEBAR
-===================================================== */
+/* SIDEBAR */
 
 .incursion-sidebar {
-    align-self: center;
-    border: 1px solid var(--inc-border);
-    background: var(--inc-panel);
-    backdrop-filter: blur(15px);
+  align-self: center;
+  border: 1px solid var(--inc-border);
+  background: var(--inc-panel);
+  backdrop-filter: blur(15px);
 }
 
 .incursion-sidebar-title {
-    padding: 17px 14px;
-    border-bottom: 1px solid var(--inc-border);
+  padding: 17px 14px;
+  border-bottom: 1px solid var(--inc-border);
 }
 
 .incursion-sidebar-title span {
-    display: block;
+  display: block;
 }
 
 .incursion-sidebar-title span:first-child {
-    color: #d8eaff;
-    font-size: 10px;
-    letter-spacing: 2px;
+  color: #d8eaff;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .incursion-sidebar-title span:last-child {
-    margin-top: 7px;
-    color: #6e8aa8;
-    font-size: 8px;
-    letter-spacing: 1px;
+  margin-top: 7px;
+  color: #6e8aa8;
+  font-size: 8px;
+  letter-spacing: 1px;
 }
 
 .incursion-world-option {
-    position: relative;
-    width: 100%;
-    min-height: 75px;
-    padding: 12px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-align: left;
-    color: white;
-    border: 0;
-    border-bottom: 1px solid rgba(120, 180, 230, 0.1);
-    background: transparent;
-    cursor: pointer;
-    transition: 0.3s;
+  position: relative;
+  width: 100%;
+  min-height: 75px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  color: white;
+  border: 0;
+  border-bottom: 1px solid rgba(120, 180, 230, 0.1);
+  background: transparent;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
 .incursion-world-option:hover,
 .incursion-world-option.selected {
-    background: linear-gradient(90deg, rgba(54, 146, 209, 0.19), transparent);
-    box-shadow: inset 3px 0 #63caff;
+  background: linear-gradient(90deg, rgba(54, 146, 209, 0.19), transparent);
+  box-shadow: inset 3px 0 #63caff;
 }
 
 .world-number {
-    color: #577894;
-    font-size: 10px;
+  color: #577894;
+  font-size: 10px;
 }
 
 .world-option-info strong,
 .world-option-info small {
-    display: block;
+  display: block;
 }
 
 .world-option-info strong {
-    font-size: 11px;
-    letter-spacing: 1px;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
 .world-option-info small {
-    margin-top: 6px;
-    color: #7894b1;
-    font-size: 8px;
-    letter-spacing: 1px;
+  margin-top: 6px;
+  color: #7894b1;
+  font-size: 8px;
+  letter-spacing: 1px;
 }
 
 .world-arrow {
-    margin-left: auto;
-    color: #70caff;
-    font-size: 22px;
-    opacity: 0;
-    transition: 0.3s;
+  margin-left: auto;
+  color: #70caff;
+  font-size: 22px;
+  opacity: 0;
+  transition: 0.3s;
 }
 
 .incursion-world-option:hover .world-arrow,
 .incursion-world-option.selected .world-arrow {
-    opacity: 1;
+  opacity: 1;
 }
 
 .incursion-sidebar-footer {
-    padding: 16px 13px;
-    color: #6b87a3;
-    font-size: 8px;
-    line-height: 1.9;
-    letter-spacing: 1px;
+  padding: 16px 13px;
+  color: #6b87a3;
+  font-size: 8px;
+  line-height: 1.9;
+  letter-spacing: 1px;
 }
 
 .incursion-sidebar-footer span {
-    color: #6ccba9;
+  color: #6ccba9;
 }
 
-/* =====================================================
-   6. CENTRAL COSMIC VISUALIZATION
-===================================================== */
+/* COSMOS */
 
 .incursion-visual {
-    position: relative;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .incursion-visual-label,
 .incursion-visual-caption {
-    position: absolute;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-between;
-    color: #7394b3;
-    font-size: 8px;
-    letter-spacing: 2px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  color: #7394b3;
+  font-size: 8px;
+  letter-spacing: 2px;
 }
 
 .incursion-visual-label {
-    top: 5px;
+  top: 5px;
 }
 
 .incursion-visual-caption {
-    bottom: 5px;
-    justify-content: center;
-    font-size: 7px;
+  bottom: 5px;
+  justify-content: center;
+  font-size: 7px;
 }
 
 .incursion-cosmos {
-    position: relative;
-    width: min(100%, 590px);
-    aspect-ratio: 1.35;
-    max-height: 100%;
-    margin: auto;
-    left: 50%;
-    transform: translateX(-50%);
+  position: relative;
+  width: min(100%, 590px);
+  aspect-ratio: 1.35;
+  max-height: 100%;
+  margin: auto;
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-/* ORBITAL RINGS */
-
 .incursion-orbit {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    border: 1px solid rgba(105, 189, 255, 0.2);
-    border-radius: 50%;
-    pointer-events: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(105, 189, 255, 0.2);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
 .orbit-outer {
-    width: 90%;
-    height: 72%;
-    transform: translate(-50%, -50%) rotate(-19deg);
-    border-style: dashed;
-    animation: orbitRotate 80s linear infinite;
+  width: 90%;
+  height: 72%;
+  transform: translate(-50%, -50%) rotate(-19deg);
+  border-style: dashed;
+  animation: orbitRotate 80s linear infinite;
 }
 
 .orbit-middle {
-    width: 69%;
-    height: 92%;
-    transform: translate(-50%, -50%) rotate(38deg);
-    border-color: rgba(95, 165, 220, 0.18);
-    animation: orbitRotateReverse 65s linear infinite;
+  width: 69%;
+  height: 92%;
+  transform: translate(-50%, -50%) rotate(38deg);
+  border-color: rgba(95, 165, 220, 0.18);
+  animation: orbitRotateReverse 65s linear infinite;
 }
 
 .orbit-inner {
-    width: 48%;
-    height: 70%;
-    transform: translate(-50%, -50%) rotate(-50deg);
-    border-color: rgba(115, 210, 255, 0.16);
-    animation: orbitRotate 45s linear infinite;
+  width: 48%;
+  height: 70%;
+  transform: translate(-50%, -50%) rotate(-50deg);
+  border-color: rgba(115, 210, 255, 0.16);
+  animation: orbitRotate 45s linear infinite;
 }
 
 @keyframes orbitRotate {
-    to { rotate: 360deg; }
+  to {
+    rotate: 360deg;
+  }
 }
 
 @keyframes orbitRotateReverse {
-    to { rotate: -360deg; }
+  to {
+    rotate: -360deg;
+  }
 }
 
-/* CENTRAL ENERGY */
-
 .incursion-energy-ring {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 23%;
-    aspect-ratio: 1;
-    border: 1px solid rgba(83, 183, 255, 0.28);
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    box-shadow:
-        0 0 25px rgba(61, 159, 255, 0.15),
-        inset 0 0 25px rgba(61, 159, 255, 0.12);
-    animation: energyPulse 4s ease-in-out infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 23%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(83, 183, 255, 0.28);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 25px rgba(61, 159, 255, 0.15),
+    inset 0 0 25px rgba(61, 159, 255, 0.12);
+  animation: energyPulse 4s ease-in-out infinite;
 }
 
 @keyframes energyPulse {
-    50% {
-        transform: translate(-50%, -50%) scale(1.18);
-        opacity: 0.5;
-    }
+  50% {
+    transform: translate(-50%, -50%) scale(1.18);
+    opacity: 0.5;
+  }
 }
 
 .incursion-core {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 35px;
-    height: 35px;
-    display: grid;
-    place-items: center;
-    transform: translate(-50%, -50%);
-    border: 1px solid rgba(132, 217, 255, 0.7);
-    border-radius: 50%;
-    color: #b3eaff;
-    background: #07172a;
-    box-shadow: 0 0 25px rgba(73, 174, 255, 0.5);
-    font-size: 20px;
-    animation: coreGlow 3s infinite alternate;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(132, 217, 255, 0.7);
+  border-radius: 50%;
+  color: #b3eaff;
+  background: #07172a;
+  box-shadow: 0 0 25px rgba(73, 174, 255, 0.5);
+  font-size: 20px;
+  animation: coreGlow 3s infinite alternate;
 }
 
 @keyframes coreGlow {
-    to { box-shadow: 0 0 40px rgba(73, 174, 255, 0.8); }
+  to {
+    box-shadow: 0 0 40px rgba(73, 174, 255, 0.8);
+  }
 }
 
-/* =====================================================
-   7. PLANETS
-===================================================== */
+/* PLANETS */
 
 .incursion-planet {
-    position: absolute;
-    width: clamp(70px, 11vw, 125px);
-    aspect-ratio: 1;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: transparent;
-    cursor: pointer;
-    transition: filter 0.4s, transform 0.4s;
-    animation: planetFloat 6s ease-in-out infinite;
+  position: absolute;
+  width: clamp(70px, 11vw, 125px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  transition: filter 0.4s, transform 0.4s;
+  animation: planetFloat 6s ease-in-out infinite;
 }
 
 .incursion-planet::before {
-    content: "";
-    position: absolute;
-    inset: -12%;
-    border: 1px solid rgba(115, 197, 255, 0.16);
-    border-radius: 50%;
-    transition: 0.4s;
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border: 1px solid rgba(115, 197, 255, 0.16);
+  border-radius: 50%;
+  transition: 0.4s;
 }
 
 .incursion-planet:hover::before,
 .incursion-planet.selected::before {
-    inset: -22%;
-    border-color: rgba(109, 213, 255, 0.8);
-    box-shadow: 0 0 20px rgba(72, 180, 255, 0.3);
+  inset: -22%;
+  border-color: rgba(109, 213, 255, 0.8);
+  box-shadow: 0 0 20px rgba(72, 180, 255, 0.3);
 }
 
 .planet-surface {
-    position: absolute;
-    inset: 0;
-    display: block;
-    overflow: hidden;
-    border-radius: 50%;
-    box-shadow:
-        inset -25px -10px 30px rgba(0, 0, 0, 0.85),
-        inset 5px 3px 14px rgba(255, 255, 255, 0.17),
-        0 0 25px rgba(68, 150, 255, 0.2);
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: inset -25px -10px 30px rgba(0, 0, 0, 0.85),
+    inset 5px 3px 14px rgba(255, 255, 255, 0.17),
+    0 0 25px rgba(68, 150, 255, 0.2);
 }
 
 .planet-surface::before {
-    content: "";
-    position: absolute;
-    inset: -30%;
-    border-radius: 50%;
-    background: repeating-linear-gradient(
-        10deg,
-        transparent 0 12px,
-        rgba(255, 255, 255, 0.09) 13px 15px,
-        transparent 16px 27px
-    );
-    animation: surfaceRotation 35s linear infinite;
+  content: "";
+  position: absolute;
+  inset: -30%;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    10deg,
+    transparent 0 12px,
+    rgba(255, 255, 255, 0.09) 13px 15px,
+    transparent 16px 27px
+  );
+  animation: surfaceRotation 35s linear infinite;
 }
 
 @keyframes surfaceRotation {
-    to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .planet-surface::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: linear-gradient(110deg, rgba(255,255,255,0.15), transparent 35%, rgba(0,0,0,0.65));
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.15),
+    transparent 35%,
+    rgba(0, 0, 0, 0.65)
+  );
 }
 
 .planet-atmosphere {
-    position: absolute;
-    inset: -8%;
-    border: 2px solid rgba(109, 204, 255, 0.3);
-    border-radius: 50%;
-    filter: blur(4px);
-    pointer-events: none;
+  position: absolute;
+  inset: -8%;
+  border: 2px solid rgba(109, 204, 255, 0.3);
+  border-radius: 50%;
+  filter: blur(4px);
+  pointer-events: none;
 }
 
 .planet-616 {
-    top: 15%;
-    left: 14%;
+  top: 15%;
+  left: 14%;
 }
 
 .planet-616 .planet-surface {
-    background:
-        radial-gradient(ellipse at 35% 35%, #8cae91, transparent 34%),
-        radial-gradient(ellipse at 65% 65%, #315d77, transparent 45%),
-        #1b354d;
+  background: radial-gradient(ellipse at 35% 35%, #8cae91, transparent 34%),
+    radial-gradient(ellipse at 65% 65%, #315d77, transparent 45%), #1b354d;
 }
 
 .planet-828 {
-    top: 53%;
-    left: 64%;
-    animation-delay: -2s;
+  top: 53%;
+  left: 64%;
+  animation-delay: -2s;
 }
 
 .planet-828 .planet-surface {
-    background:
-        radial-gradient(ellipse at 35% 35%, #e5b57c, transparent 34%),
-        radial-gradient(ellipse at 70% 70%, #a65e38, transparent 44%),
-        #48352c;
+  background: radial-gradient(ellipse at 35% 35%, #e5b57c, transparent 34%),
+    radial-gradient(ellipse at 70% 70%, #a65e38, transparent 44%), #48352c;
 }
 
 .planet-10005 {
-    top: 18%;
-    left: 65%;
-    animation-delay: -4s;
+  top: 18%;
+  left: 65%;
+  animation-delay: -4s;
 }
 
 .planet-10005 .planet-surface {
-    background:
-        radial-gradient(ellipse at 35% 30%, #c5c2bd, transparent 34%),
-        radial-gradient(ellipse at 70% 65%, #667a9a, transparent 44%),
-        #30394d;
+  background: radial-gradient(ellipse at 35% 30%, #c5c2bd, transparent 34%),
+    radial-gradient(ellipse at 70% 65%, #667a9a, transparent 44%), #30394d;
 }
 
 @keyframes planetFloat {
-    0%, 100% { translate: 0 0; }
-    50% { translate: 0 -10px; }
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -10px;
+  }
 }
 
 .planet-label {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    color: white;
-    font-size: 9px;
-    letter-spacing: 2px;
-    text-shadow: 0 0 8px black;
-    transform: translate(-50%, -50%);
-    opacity: 0;
-    transition: 0.3s;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: white;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-shadow: 0 0 8px black;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: 0.3s;
 }
 
 .incursion-planet:hover .planet-label,
 .incursion-planet.selected .planet-label {
-    opacity: 1;
+  opacity: 1;
 }
 
 .incursion-planet.selected {
-    filter: brightness(1.25);
-    transform: scale(1.12);
+  filter: brightness(1.25);
+  transform: scale(1.12);
 }
 
-/* =====================================================
-   8. INTELLIGENCE PANEL
-===================================================== */
+/* INTELLIGENCE */
 
 .incursion-intelligence {
-    align-self: center;
-    min-width: 0;
-    border: 1px solid var(--inc-border);
-    background: var(--inc-panel);
-    backdrop-filter: blur(16px);
-    box-shadow: 0 10px 45px rgba(0, 0, 0, 0.2);
+  align-self: center;
+  min-width: 0;
+  border: 1px solid var(--inc-border);
+  background: var(--inc-panel);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 45px rgba(0, 0, 0, 0.2);
 }
 
 .incursion-intel-header,
 .incursion-intel-footer {
-    min-height: 43px;
-    padding: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    color: #8ab9df;
-    font-size: 9px;
-    letter-spacing: 2px;
-    border-bottom: 1px solid var(--inc-border);
+  min-height: 43px;
+  padding: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8ab9df;
+  font-size: 9px;
+  letter-spacing: 2px;
+  border-bottom: 1px solid var(--inc-border);
 }
 
 .incursion-intel-header span:last-child {
-    font-size: 17px;
-    color: var(--inc-cyan);
+  font-size: 17px;
+  color: var(--inc-cyan);
 }
 
 #incursion-details {
-    min-height: 240px;
-    padding: 20px 15px;
+  min-height: 240px;
+  padding: 20px 15px;
 }
 
 .incursion-intel-empty {
-    min-height: 195px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
+  min-height: 195px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
 }
 
 .incursion-intel-empty > span {
-    color: #64b9e8;
-    font-size: 35px;
-    margin-bottom: 18px;
-    animation: energyPulse 3s infinite;
+  color: #64b9e8;
+  font-size: 35px;
+  margin-bottom: 18px;
+  animation: energyPulse 3s infinite;
 }
 
 .incursion-intel-empty strong {
-    color: #d7eaff;
-    font-size: 9px;
-    letter-spacing: 2px;
+  color: #d7eaff;
+  font-size: 9px;
+  letter-spacing: 2px;
 }
 
 .incursion-intel-empty p {
-    max-width: 190px;
-    color: #7894b1;
-    font-size: 10px;
-    line-height: 1.7;
+  max-width: 190px;
+  color: #7894b1;
+  font-size: 10px;
+  line-height: 1.7;
 }
 
 .incursion-intel-footer {
-    border-top: 1px solid var(--inc-border);
-    border-bottom: 0;
-    font-size: 8px;
+  border-top: 1px solid var(--inc-border);
+  border-bottom: 0;
+  font-size: 8px;
 }
 
 .incursion-intel-footer span:last-child {
-    color: #6bcaab;
+  color: #6bcaab;
 }
-
-/* =====================================================
-   9. COMMAND DECK
-===================================================== */
-
-.incursion-command-deck {
-    position: relative;
-    z-index: 3;
-    min-height: 78px;
-    padding: 12px 4%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 15px;
-    border-top: 1px solid var(--inc-border);
-    background: rgba(2, 7, 17, 0.88);
-    backdrop-filter: blur(15px);
-}
-
-.incursion-command-info small,
-.incursion-command-info strong {
-    display: block;
-}
-
-.incursion-command-info small {
-    color: #718eac;
-    font-size: 8px;
-    letter-spacing: 2px;
-}
-
-.incursion-command-info strong {
-    margin-top: 7px;
-    color: #d9eeff;
-    font-size: 11px;
-    letter-spacing: 2px;
-}
-
-.incursion-command-status {
-    color: #88a4bf;
-    font-size: 8px;
-    letter-spacing: 2px;
-}
-
-#incursion-simulate {
-    padding: 15px 22px;
-    border: 1px solid #559ecb;
-    color: #e2f5ff;
-    background: linear-gradient(110deg, rgba(25, 100, 148, 0.5), rgba(9, 29, 52, 0.85));
-    font-size: 9px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-#incursion-simulate:hover:not(:disabled) {
-    background: rgba(44, 148, 205, 0.4);
-    box-shadow: 0 0 30px rgba(65, 180, 255, 0.25);
-    transform: translateY(-2px);
-}
-
-#incursion-simulate:disabled {
-    opacity: 0.3;
-    cursor: not-allowed;
-}
-
-#incursion-simulate span {
-    margin: 0 8px;
-    color: #7edaff;
-}
-
-/* =====================================================
-   10. INCURSION EVENT
-===================================================== */
-
-.incursion-event {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    text-align: center;
-    background: rgba(1, 3, 9, 0.96);
-}
-
-.incursion-event.active {
-    display: flex;
-    animation: incOpen 0.7s ease both;
-}
-
-.incursion-event-background {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-}
-
-.incursion-event-flash {
-    position: absolute;
-    inset: -20%;
-    background: radial-gradient(ellipse, rgba(91, 35, 53, 0.5), transparent 55%);
-    animation: eventFlash 4s ease-in-out infinite;
-}
-
-@keyframes eventFlash {
-    50% { opacity: 0.2; transform: scale(1.2); }
-}
-
-.incursion-event-fractures {
-    position: absolute;
-    inset: 0;
-    opacity: 0.2;
-    background:
-        linear-gradient(125deg, transparent 48%, #bd5364 48.2%, transparent 48.5%),
-        linear-gradient(65deg, transparent 55%, #bd5364 55.2%, transparent 55.5%);
-}
-
-.incursion-event-content {
-    position: relative;
-    z-index: 2;
-    width: min(500px, 90%);
-}
-
-.incursion-event-classification {
-    color: #e18a9a;
-    font-size: 9px;
-    letter-spacing: 4px;
-}
-
-.incursion-event-symbol {
-    margin: 25px 0;
-    color: #e28c9d;
-    font-size: 45px;
-    text-shadow: 0 0 35px #b82d51;
-    animation: eventSymbol 3s infinite alternate;
-}
-
-@keyframes eventSymbol {
-    to { transform: rotate(90deg) scale(1.15); }
-}
-
-.incursion-event-content h2 {
-    margin: 0;
-    color: #fff0f3;
-    font-size: clamp(30px, 5vw, 58px);
-    font-weight: 300;
-    letter-spacing: 5px;
-    text-shadow: 0 0 30px rgba(220, 75, 100, 0.4);
-}
-
-.incursion-event-content > p {
-    color: #e38b9a;
-    font-size: 10px;
-    letter-spacing: 4px;
-    margin-top: 18px;
-}
-
-.incursion-event-divider {
-    width: 110px;
-    height: 1px;
-    margin: 25px auto;
-    background: linear-gradient(90deg, transparent, #e16a81, transparent);
-}
-
-.incursion-event-reading {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    color: #9ba9ba;
-    font-size: 9px;
-    letter-spacing: 2px;
-}
-
-.incursion-event-reading strong {
-    color: #ff788b;
-}
-
-#incursion-reset {
-    margin-top: 35px;
-    padding: 14px 20px;
-    border: 1px solid rgba(230, 112, 135, 0.6);
-    color: #ffe3e9;
-    background: rgba(130, 28, 52, 0.2);
-    font-size: 9px;
-    letter-spacing: 2px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-#incursion-reset:hover {
-    background: rgba(170, 42, 70, 0.4);
-    box-shadow: 0 0 25px rgba(220, 75, 100, 0.2);
-}
-
-/* =====================================================
-   11. RESPONSIVE LAYOUT
-===================================================== */
-
-@media (max-width: 950px) {
-    .incursion-experience {
-        grid-template-columns: 155px minmax(220px, 1fr);
-    }
-
-    .incursion-intelligence {
-        display: none;
-    }
-}
-
-@media (max-width: 650px) {
-    .incursion-topbar {
-        min-height: 58px;
-        padding: 0 12px;
-    }
-
-    .incursion-system-status {
-        display: none;
-    }
-
-    .incursion-intro {
-        padding-top: 22px;
-    }
-
-    .incursion-intro h1 {
-        letter-spacing: 3px;
-    }
-
-    .incursion-classification {
-        font-size: 7px;
-        letter-spacing: 2px;
-    }
-
-    .incursion-intro > p {
-        font-size: 8px;
-        letter-spacing: 2px;
-    }
-
-    .incursion-experience {
-        grid-template-columns: 1fr;
-        grid-template-rows: auto minmax(220px, 1fr);
-        padding: 5px 12px 12px;
-        gap: 5px;
-    }
-
-    .incursion-sidebar {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        align-self: auto;
-    }
-
-    .incursion-sidebar-title,
-    .incursion-sidebar-footer {
-        display: none;
-    }
-
-    .incursion-world-option {
-        min-height: 53px;
-        justify-content: center;
-        padding: 6px;
-        gap: 5px;
-    }
-
-    .world-number,
-    .world-arrow {
-        display: none;
-    }
-
-    .world-option-info strong {
-        font-size: 9px;
-    }
-
-    .world-option-info small {
-        font-size: 7px;
-    }
-
-    .incursion-cosmos {
-        width: 100%;
-        max-width: 420px;
-    }
-
-    .incursion-planet {
-        width: clamp(65px, 18vw, 95px);
-    }
-
-    .incursion-command-deck {
-        flex-wrap: wrap;
-        padding: 10px 12px;
-        gap: 10px;
-    }
-
-    .incursion-command-status {
-        display: none;
-    }
-
-    #incursion-simulate {
-        width: 100%;
-    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .incursion-scene *,
-    .incursion-scene *::before,
-    .incursion-scene *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-    }
-}
-
-
-/* Incursion intelligence readings */
 
 #incursion-scene .inc-reading-row {
   display: flex;
@@ -2107,59 +1782,852 @@ html[data-faction="f4"] .roster-card {
   text-align: right;
 }
 
+/* COMMAND DECK */
 
-/* =====================================================
-   12. FINAL SCROLLING & LAYOUT FIX
-   Preserves the original cinematic layout
-===================================================== */
-
-#incursion-scene {
-  height: 100vh;
-  min-height: 100vh;
-
-  /* Allow the entire scene to scroll */
-  overflow-x: hidden;
-  overflow-y: auto;
-
-  /* Preserve the original flex alignment */
-  align-items: stretch;
-
-  /* Keep normal vertical scrolling */
-  scroll-behavior: smooth;
-}
-
-/* Prevent the top bar from shrinking */
-#incursion-scene .incursion-topbar {
-  flex-shrink: 0;
-}
-
-/* Keep the introduction at its natural height */
-#incursion-scene .incursion-intro {
-  flex-shrink: 0;
-}
-
-/* Main experience can grow, but cannot shrink below this */
-#incursion-scene .incursion-experience {
-  flex: 1 0 430px;
-  min-height: 430px;
-}
-
-/* Keep the command deck visible at the end of the scene */
-#incursion-scene .incursion-command-deck {
+.incursion-command-deck {
   position: relative;
+  z-index: 3;
+  min-height: 78px;
   flex-shrink: 0;
-  margin-top: 0;
-  margin-bottom: 0;
+  padding: 12px 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid var(--inc-border);
+  background: rgba(2, 7, 17, 0.88);
+  backdrop-filter: blur(15px);
 }
 
-/* Mobile adjustments */
+.incursion-command-info small,
+.incursion-command-info strong {
+  display: block;
+}
+
+.incursion-command-info small {
+  color: #718eac;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.incursion-command-info strong {
+  margin-top: 7px;
+  color: #d9eeff;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.incursion-command-status {
+  color: #88a4bf;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+#incursion-simulate {
+  padding: 15px 22px;
+  border: 1px solid #559ecb;
+  color: #e2f5ff;
+  background: linear-gradient(
+    110deg,
+    rgba(25, 100, 148, 0.5),
+    rgba(9, 29, 52, 0.85)
+  );
+  font-size: 9px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#incursion-simulate:hover:not(:disabled) {
+  background: rgba(44, 148, 205, 0.4);
+  box-shadow: 0 0 30px rgba(65, 180, 255, 0.25);
+  transform: translateY(-2px);
+}
+
+#incursion-simulate:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+#incursion-simulate span {
+  margin: 0 8px;
+  color: #7edaff;
+}
+
+/* EVENT */
+
+.incursion-event {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  background: rgba(1, 3, 9, 0.96);
+}
+
+.incursion-event.active {
+  display: flex;
+  animation: incOpen 0.7s ease both;
+}
+
+.incursion-event-background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.incursion-event-flash {
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(ellipse, rgba(91, 35, 53, 0.5), transparent 55%);
+  animation: eventFlash 4s ease-in-out infinite;
+}
+
+@keyframes eventFlash {
+  50% {
+    opacity: 0.2;
+    transform: scale(1.2);
+  }
+}
+
+.incursion-event-fractures {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  background: linear-gradient(
+      125deg,
+      transparent 48%,
+      #bd5364 48.2%,
+      transparent 48.5%
+    ),
+    linear-gradient(65deg, transparent 55%, #bd5364 55.2%, transparent 55.5%);
+}
+
+.incursion-event-content {
+  position: relative;
+  z-index: 2;
+  width: min(500px, 90%);
+}
+
+.incursion-event-classification {
+  color: #e18a9a;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+.incursion-event-symbol {
+  margin: 25px 0;
+  color: #e28c9d;
+  font-size: 45px;
+  text-shadow: 0 0 35px #b82d51;
+  animation: eventSymbol 3s infinite alternate;
+}
+
+@keyframes eventSymbol {
+  to {
+    transform: rotate(90deg) scale(1.15);
+  }
+}
+
+.incursion-event-content h2 {
+  margin: 0;
+  color: #fff0f3;
+  font-size: clamp(30px, 5vw, 58px);
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-shadow: 0 0 30px rgba(220, 75, 100, 0.4);
+}
+
+.incursion-event-content > p {
+  color: #e38b9a;
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-top: 18px;
+}
+
+.incursion-event-divider {
+  width: 110px;
+  height: 1px;
+  margin: 25px auto;
+  background: linear-gradient(90deg, transparent, #e16a81, transparent);
+}
+
+.incursion-event-reading {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  color: #9ba9ba;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.incursion-event-reading strong {
+  color: #ff788b;
+}
+
+#incursion-reset {
+  margin-top: 35px;
+  padding: 14px 20px;
+  border: 1px solid rgba(230, 112, 135, 0.6);
+  color: #ffe3e9;
+  background: rgba(130, 28, 52, 0.2);
+  font-size: 9px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#incursion-reset:hover {
+  background: rgba(170, 42, 70, 0.4);
+  box-shadow: 0 0 25px rgba(220, 75, 100, 0.2);
+}
+
+/* ==========================================================================
+     RESPONSIVE SYSTEM
+     Everything above preserves the desktop design.
+     ========================================================================== */
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .hero-section,
+  .pass-workbench,
+  .character-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-media {
+    width: 100%;
+    height: 190px;
+  }
+
+  .hero-emblem-stage {
+    min-height: 200px;
+  }
+
+  .incursion-experience {
+    grid-template-columns: 155px minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .incursion-intelligence {
+    display: none;
+  }
+
+  .incursion-cosmos {
+    width: 100%;
+  }
+
+  .top-navbar {
+    gap: 12px;
+  }
+}
+
+/* MOBILE */
+
 @media (max-width: 650px) {
+  html,
+  body {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* MAIN WEBSITE */
+
+  .top-navbar {
+    position: relative;
+    padding: 12px;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .nav-brand {
+    width: 100%;
+    text-align: center;
+  }
+
+  .faction-switcher {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .faction-btn {
+    padding: 9px 10px;
+    font-size: 10px;
+  }
+
+  .nav-controls {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .main-shell {
+    padding: 20px 12px 35px;
+    gap: 35px;
+  }
+
+  .hero-section {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 15px;
+  }
+
+  .hero-emblem-stage {
+    min-height: 160px;
+  }
+
+  .hero-heading {
+    font-size: clamp(25px, 7vw, 36px);
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+  }
+
+  .clock-module {
+    padding: 12px 8px;
+  }
+
+  .clock-grid {
+    gap: 3px;
+  }
+
+  .clock-num {
+    font-size: clamp(15px, 5vw, 23px);
+  }
+
+  .clock-sep {
+    font-size: 16px;
+  }
+
+  .clock-unit {
+    font-size: 8px;
+  }
+
+  .clock-cell {
+    padding: 9px 2px;
+  }
+
+  .clock-cell.tenths {
+    max-width: 52px;
+  }
+
+  .fmt-lang {
+    margin-left: 0;
+  }
+
+  .secret-panel {
+    padding: 18px;
+  }
+
+  .character-spotlight-card {
+    grid-template-columns: 1fr;
+  }
+
+  .spotlight-media {
+    width: 100%;
+    height: 210px;
+  }
+
+  .dossier-panel {
+    padding: 15px;
+  }
+
+  .roster-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-art-slot {
+    height: 220px;
+  }
+
+  .pass-workbench {
+    grid-template-columns: 1fr;
+    padding: 15px;
+    gap: 20px;
+  }
+
+  .pass-card-3d {
+    width: 100%;
+  }
+
+  .section-header h2 {
+    font-size: 23px;
+  }
+
+  /* INCURSION ENGINE */
+
+  #incursion-scene {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    display: none;
+    align-items: stretch;
+  }
+
+  #incursion-scene.active {
+    display: flex;
+  }
+
+  .incursion-topbar {
+    min-height: 58px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .incursion-system-brand {
+    gap: 8px;
+  }
+
+  .incursion-symbol {
+    font-size: 23px;
+  }
+
+  .incursion-system-brand strong {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .incursion-system-brand small {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .incursion-system-status {
+    display: none;
+  }
+
+  .incursion-exit {
+    padding: 9px 10px;
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .incursion-intro {
+    padding: 20px 12px 14px;
+  }
+
+  .incursion-classification {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .incursion-intro h1 {
+    font-size: clamp(25px, 8vw, 37px);
+    letter-spacing: 3px;
+    line-height: 1.2;
+  }
+
+  .incursion-intro > p {
+    font-size: 8px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+  }
+
+  .incursion-title-line {
+    margin-top: 13px;
+  }
+
+  /* Three world buttons */
+
+  .incursion-experience {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-height: 0;
+    padding: 8px 12px 15px;
+    gap: 12px;
+  }
+
+  .incursion-sidebar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    align-self: stretch;
+  }
+
+  .incursion-sidebar-title,
+  .incursion-sidebar-footer {
+    display: none;
+  }
+
+  .incursion-world-option {
+    min-width: 0;
+    min-height: 58px;
+    justify-content: center;
+    padding: 7px 3px;
+    gap: 4px;
+    text-align: center;
+    border-right: 1px solid rgba(120, 180, 230, 0.1);
+  }
+
+  .incursion-world-option:last-child {
+    border-right: 0;
+  }
+
+  .world-number,
+  .world-arrow {
+    display: none;
+  }
+
+  .world-option-info {
+    min-width: 0;
+  }
+
+  .world-option-info strong {
+    font-size: clamp(8px, 2.5vw, 11px);
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .world-option-info small {
+    font-size: 7px;
+    letter-spacing: 0;
+    margin-top: 3px;
+  }
+
+  /* Cosmic visualization */
+
+  .incursion-visual {
+    width: 100%;
+    min-height: 280px;
+    height: auto;
+    overflow: hidden;
+    flex: none;
+  }
+
+  .incursion-visual-label {
+    top: 0;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .incursion-visual-caption {
+    bottom: 0;
+    font-size: 6px;
+    letter-spacing: 1px;
+    text-align: center;
+  }
+
+  .incursion-cosmos {
+    position: relative;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 390px;
+    height: auto;
+    aspect-ratio: 1.15;
+    max-height: none;
+    margin: auto;
+  }
+
+  .incursion-planet {
+    width: clamp(65px, 19vw, 88px);
+  }
+
+  .planet-616 {
+    top: 13%;
+    left: 9%;
+  }
+
+  .planet-10005 {
+    top: 13%;
+    left: 70%;
+  }
+
+  .planet-828 {
+    top: 59%;
+    left: 69%;
+  }
+
+  .planet-label {
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  /* Intelligence panel becomes visible below cosmos */
+
+  .incursion-intelligence {
+    display: block;
+    width: 100%;
+    align-self: stretch;
+  }
+
+  #incursion-details {
+    min-height: 120px;
+    padding: 14px;
+  }
+
+  .incursion-intel-empty {
+    min-height: 120px;
+  }
+
+  .incursion-intel-header,
+  .incursion-intel-footer {
+    min-height: 38px;
+    padding: 10px;
+    font-size: 8px;
+  }
+
+  /* Command deck */
+
+  .incursion-command-deck {
+    position: relative;
+    width: 100%;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    padding: 15px 14px 20px;
+    gap: 12px;
+    margin-top: auto;
+  }
+
+  .incursion-command-info {
+    text-align: center;
+  }
+
+  .incursion-command-info small {
+    font-size: 8px;
+  }
+
+  .incursion-command-info strong {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .incursion-command-status {
+    display: none;
+  }
+
+  #incursion-simulate {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 10px;
+    font-size: 9px;
+  }
+
+  /* Incursion event */
+
+  .incursion-event {
+    position: fixed;
+    inset: 0;
+    min-height: 100%;
+    padding: 15px;
+  }
+
+  .incursion-event-content {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .incursion-event-classification {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .incursion-event-content h2 {
+    font-size: clamp(28px, 8vw, 42px);
+    letter-spacing: 3px;
+  }
+
+  .incursion-event-content > p {
+    font-size: 9px;
+    letter-spacing: 2px;
+    line-height: 1.7;
+  }
+
+  .incursion-event-reading {
+    gap: 12px;
+    font-size: 8px;
+  }
+
+  #incursion-reset {
+    margin-top: 25px;
+    width: 100%;
+    max-width: 260px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 380px) {
+  .faction-btn {
+    padding: 8px 7px;
+    font-size: 9px;
+    gap: 4px;
+  }
+
+  .clock-num {
+    font-size: 15px;
+  }
+
+  .clock-unit {
+    font-size: 7px;
+  }
+
+  .incursion-intro h1 {
+    font-size: 25px;
+    letter-spacing: 2px;
+  }
+
+  .incursion-system-brand strong {
+    font-size: 8px;
+  }
+
+  .incursion-exit {
+    font-size: 7px;
+    padding: 8px;
+  }
+
+  .incursion-visual {
+    min-height: 245px;
+  }
+
+  .incursion-planet {
+    width: 65px;
+  }
+
+  .incursion-cosmos {
+    aspect-ratio: 1.05;
+  }
+
+  .incursion-world-option {
+    min-height: 54px;
+  }
+}
+
+/* LANDSCAPE MOBILE */
+
+@media (max-width: 850px) and (orientation: landscape) {
+  #incursion-scene {
+    height: 100vh;
+    overflow-y: auto;
+  }
+
   #incursion-scene .incursion-experience {
-      flex: 1 0 390px;
-      min-height: 390px;
+    display: grid;
+    grid-template-columns: 130px minmax(0, 1fr);
+    flex: 0 0 auto;
+    min-height: 300px;
+    gap: 10px;
+  }
+
+  #incursion-scene .incursion-sidebar {
+    display: flex;
+    flex-direction: column;
+  }
+
+  #incursion-scene .incursion-sidebar-title,
+  #incursion-scene .incursion-sidebar-footer {
+    display: block;
+  }
+
+  #incursion-scene .incursion-intelligence {
+    display: none;
+  }
+
+  #incursion-scene .incursion-world-option {
+    min-height: 65px;
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  #incursion-scene .world-number {
+    display: block;
+  }
+
+  #incursion-scene .world-arrow {
+    display: none;
+  }
+
+  #incursion-scene .incursion-visual {
+    min-height: 280px;
+  }
+
+  #incursion-scene .incursion-cosmos {
+    width: min(100%, 350px);
+    aspect-ratio: 1.35;
   }
 
   #incursion-scene .incursion-command-deck {
-      flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
   }
+
+  #incursion-scene #incursion-simulate {
+    width: auto;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+#incursion-open {
+  /* Latverian Green base with transparency for the glass look */
+  background: linear-gradient(
+    135deg,
+    rgba(27, 77, 62, 0.65),
+    rgba(15, 46, 36, 0.85)
+  );
+
+  /* Frosted glass blur effect */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  /* Metallic armor edge and inner specular highlight */
+  border: 1px solid rgba(141, 153, 174, 0.45);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45),
+    inset 0 1px 1px 0 rgba(226, 232, 240, 0.35);
+
+  /* Typography and sizing */
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+#incursion-open:hover {
+  /* Brighter green tint with an arcane energy glow */
+  background: linear-gradient(
+    135deg,
+    rgba(36, 99, 80, 0.75),
+    rgba(20, 61, 48, 0.9)
+  );
+  border-color: rgba(46, 204, 113, 0.7);
+  box-shadow: 0 8px 32px 0 rgba(46, 204, 113, 0.25),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+#incursion-open:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.5);
 }

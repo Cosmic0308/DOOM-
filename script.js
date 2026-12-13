@@ -494,7 +494,7 @@
   setInterval(updateIndiaClock, 100);
   updateIndiaClock();
 
-  // =========================================================================
+ // =========================================================================
   // 2. FACTION EMBLEMS (INLINE SVG)
   // =========================================================================
   function getFactionEmblemSvg(factionKey) {
@@ -556,7 +556,7 @@
     `;
     }
     if (factionKey === 'avengers') {
-      return  `
+      return `
       <svg viewBox="0 0 260 260" width="245" height="245" xmlns="http://www.w3.org/2000/svg" aria-label="Avengers A Emblem">
         <defs>
           <linearGradient id="avMetal" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -590,6 +590,23 @@
       </svg>
     `;
     }
+    if (factionKey === 'web') {
+      return `
+      <svg viewBox="0 0 260 260" width="245" height="245" xmlns="http://www.w3.org/2000/svg" aria-label="Earth-96283 Spider Emblem">
+        <circle cx="130" cy="130" r="102" fill="#13070c" stroke="#f43f5e" stroke-width="6"/>
+        <g stroke="#fb7185" stroke-width="1.5" opacity="0.55">
+          <line x1="130" y1="28" x2="130" y2="232"/><line x1="28" y1="130" x2="232" y2="130"/>
+          <line x1="58" y1="58" x2="202" y2="202"/><line x1="202" y1="58" x2="58" y2="202"/>
+          <circle cx="130" cy="130" r="42" fill="none"/><circle cx="130" cy="130" r="74" fill="none"/>
+        </g>
+        <ellipse cx="130" cy="136" rx="18" ry="28" fill="#f43f5e"/>
+        <circle cx="130" cy="102" r="11" fill="#f43f5e"/>
+        <path d="M114 114 L74 82 M112 128 L66 118 M112 144 L68 164 M116 158 L84 196
+                 M146 114 L186 82 M148 128 L194 118 M148 144 L192 164 M144 158 L176 196"
+              stroke="#ffe4e6" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    `;
+    }
     return `<svg viewBox="0 0 260 260" width="245" height="245" xmlns="http://www.w3.org/2000/svg" aria-label="Fantastic Four Circled 4 Emblem">
     <defs>
       <linearGradient id="f4Grad" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -604,7 +621,6 @@
   </svg>
 `;
   }
-
   // =========================================================================
   // 3. STRICT SINGLE-FACTION RENDERER (TEAM MEMBERS + POSTERS)
   // =========================================================================
