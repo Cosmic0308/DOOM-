@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-faction="doom">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVENGERS: DOOMSDAY — India Premiere (Dec 17, 2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Faction Particle & Geometry Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div class="scanline-overlay" aria-hidden="true"></div>
+
+  <!-- EXCLUSIVE Top Navigation Bar Faction Switcher -->
+  <header class="top-navbar" id="top-navbar">
+    <div class="nav-brand">
+      <span class="nav-eyebrow">MARVEL STUDIOS // INDIA RELEASE</span>
+      <span class="nav-title">AVENGERS: DOOMSDAY</span>
+    </div>
+
+    <nav class="faction-switcher" role="tablist" aria-label="Incursion Factions">
+      <button class="faction-btn active" data-faction="doom" role="tab" aria-selected="true">
+        <span class="f-dot"></span>DOCTOR DOOM
+      </button>
+      <button class="faction-btn" data-faction="avengers" role="tab" aria-selected="false">
+        <span class="f-dot"></span>AVENGERS
+      </button>
+      <button class="faction-btn" data-faction="xmen" role="tab" aria-selected="false">
+        <span class="f-dot"></span>X-MEN
+      </button>
+      <button class="faction-btn" data-faction="f4" role="tab" aria-selected="false">
+        <span class="f-dot"></span>FANTASTIC FOUR
+      </button>
+    </nav>
+
+    <div class="nav-controls">
+      <button id="spoiler-toggle" class="ctrl-btn active" title="Toggle Spoiler Shield" aria-pressed="true">
+        <span class="ctrl-icon">🛡️</span>
+        <span class="ctrl-label">SPOILER SHIELD: ON</span>
+      </button>
+      <button id="audio-toggle" class="ctrl-btn" title="Toggle Web Audio Faction Soundscape" aria-pressed="false">
+        <span class="ctrl-icon">🔇</span>
+        <span class="ctrl-label">SOUNDSCAPE</span>
+      </button>
+      <button id="web-easter-trigger" class="web-thread-btn" title="Earth-96283 Anomaly" aria-label="Web Thread Anomaly">🕸️</button>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- HERO + COUNTDOWN LOGO & INDIA PREMIERE CLOCK -->
+    <section class="hero-section">
+      <div class="hero-emblem-stage" id="hero-emblem-stage"></div>
+
+      <div class="hero-copy">
+        <div class="release-badge" id="faction-universe-tag">EARTH-DOOM // LATVERIA SOVEREIGN DECREE</div>
+        <h1 class="hero-heading" id="hero-heading">ALL REALITIES BOW TO DOOM</h1>
+        <p class="hero-subtitle" id="hero-subtitle">
+          In theatres across India <strong>December 17, 2026</strong> — ahead of the December 18, 2026 US release.
+        </p>
+
+        <div class="clock-module" aria-label="India Premiere Countdown">
+          <div class="clock-header">
+            <span>INDIA PREMIERE LOCK // DEC 17, 2026 · 00:00:00 IST (+05:30)</span>
+            <span class="clock-status" id="clock-status">INCURSION IMMINENT</span>
+          </div>
+          <div class="clock-grid">
+            <div class="clock-cell">
+              <span class="clock-num" id="cd-days">00</span>
+              <span class="clock-unit">DAYS</span>
+            </div>
+            <div class="clock-sep">:</div>
+            <div class="clock-cell">
+              <span class="clock-num" id="cd-hours">00</span>
+              <span class="clock-unit">HRS</span>
+            </div>
+            <div class="clock-sep">:</div>
+            <div class="clock-cell">
+              <span class="clock-num" id="cd-mins">00</span>
+              <span class="clock-unit">MIN</span>
+            </div>
+            <div class="clock-sep">:</div>
+            <div class="clock-cell">
+              <span class="clock-num" id="cd-secs">00</span>
+              <span class="clock-unit">SEC</span>
+            </div>
+            <div class="clock-sep">.</div>
+            <div class="clock-cell tenths">
+              <span class="clock-num" id="cd-tenths">0</span>
+              <span class="clock-unit">1/10S</span>
+            </div>
+          </div>
+
+          <div class="convergence-wrap">
+            <div class="convergence-labels">
+              <span>MULTIVERSE CONVERGENCE</span>
+              <span id="convergence-pct">0.00%</span>
+            </div>
+            <div class="convergence-track">
+              <div class="convergence-fill" id="convergence-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="format-strip">
+          <span class="fmt-pill">IMAX 3D</span>
+          <span class="fmt-pill">DOLBY CINEMA 3D</span>
+          <span class="fmt-pill">4DX / MX4D</span>
+          <span class="fmt-pill">2D &amp; 3D</span>
+          <span class="fmt-lang">ENGLISH · हिन्दी · தமிழ் · తెలుగు</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECRET TOBEY MAGUIRE / EARTH-96283 WEB-LINE ANOMALY PANEL -->
+    <section id="secret-web-panel" class="secret-panel hidden" aria-live="polite">
+      <div class="secret-inner">
+        <div class="secret-badge">🕸️ EARTH-96283 WEB-LINE ANOMALY DETECTED</div>
+        <h2>FRIENDLY NEIGHBORHOOD INCURSION OVERRIDE</h2>
+        <p class="spoiler-sensitive">
+          Multiversal telemetry detected a silk-strand signature matching Peter Parker (Earth-96283 / Tobey Maguire) near the incursion threshold. Your 5th Secret Web-Line Pass variant is unlocked below.
+        </p>
+        <div class="secret-actions">
+          <button id="toggle-web-mood" class="action-btn">TOGGLE WEB-LINE ACCENT MOOD</button>
+          <button id="select-web-pass" class="action-btn primary">EQUIP 5TH SECRET WEB-LINE PASS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM MEMBERS & FACTION DOSSIER SECTION -->
+    <section class="faction-feature-section" id="faction-feature-section">
+      <div class="section-header">
+        <span class="section-kicker" id="feature-kicker">LATVERIAN SOVEREIGN DECREE &amp; INCURSION DOSSIER</span>
+        <h2 id="feature-title">TEAM MEMBERS &amp; FACTION ROSTER</h2>
+      </div>
+
+      <div class="character-spotlight-card" id="character-spotlight-card">
+        <div class="spotlight-media">
+          <img id="character-spotlight-img" src="assets/doom-victor-von-doom.jpg" alt="Victor von Doom portrait" onerror="this.parentElement.classList.add('img-missing'); this.remove();" />
+        </div>
+        <div class="spotlight-copy">
+          <span class="card-role" id="character-spotlight-role">SOVEREIGN RULER // LATVERIA</span>
+          <h3 id="character-spotlight-name">Victor von Doom</h3>
+          <p id="character-spotlight-bio">
+            Sovereign ruler of Latveria wielding steel armor, statecraft, and mystic discipline across colliding realities.
+          </p>
+        </div>
+      </div>
+
+      <div id="faction-feature-dynamic"></div>
+    </section>
+
+    <!-- POSTER SECTION -->
+    <section class="gallery-section" id="gallery-section">
+      <div class="section-header">
+        <span class="section-kicker">ISOLATED VISUAL ARCHIVE // POSTERS &amp; PROMO STILLS</span>
+        <h2>POSTER SECTION</h2>
+      </div>
+      <div class="gallery-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- EMBEDDED OFFICIAL FINAL TRAILER -->
+    <section class="trailer-section">
+      <div class="section-header">
+        <span class="section-kicker">OFFICIAL TRANSMISSION // NOV 23, 2026</span>
+        <h2>AVENGERS: DOOMSDAY — FINAL TRAILER</h2>
+      </div>
+      <div class="trailer-frame-outer">
+        <div class="trailer-aspect">
+          <iframe
+            src="https://www.youtube.com/embed/Wb8Tq_HD4E8?rel=0&modestbranding=1"
+            title="Avengers: Doomsday Official Final Trailer"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="trailer-fallback-bar">
+          <span>Playback restricted in your browser or network?</span>
+          <a href="https://www.youtube.com/watch?v=Wb8Tq_HD4E8" target="_blank" rel="noopener noreferrer" class="fallback-link">
+            Watch Official Final Trailer on YouTube ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASS STUDIO + 1200x540 PNG EXPORT -->
+    <section class="pass-section" id="pass-section">
+      <div class="section-header">
+        <span class="section-kicker" id="pass-kicker">SOVEREIGN &amp; MULTIVERSE CREDENTIAL STUDIO</span>
+        <h2 id="pass-heading">FORGE YOUR INCURSION PASS</h2>
+      </div>
+
+      <div class="pass-workbench">
+        <div class="pass-controls">
+          <label class="field-group">
+            <span>HOLDER NAME</span>
+            <input type="text" id="pass-name-input" maxlength="22" value="VICTOR VON DOOM" placeholder="Enter holder name..." />
+          </label>
+
+          <label class="field-group">
+            <span>SCREENING HUB</span>
+            <select id="pass-hub-select">
+              <option value="COIMBATORE // IN-09">COIMBATORE // IN-09</option>
+              <option value="CHENNAI // IN-04">CHENNAI // IN-04</option>
+              <option value="MUMBAI // IN-01">MUMBAI // IN-01</option>
+              <option value="BENGALURU // IN-02">BENGALURU // IN-02</option>
+              <option value="DELHI NCR // IN-03">DELHI NCR // IN-03</option>
+              <option value="HYDERABAD // IN-05">HYDERABAD // IN-05</option>
+            </select>
+          </label>
+
+          <button type="button" id="download-pass-btn" class="download-btn">
+            <span>⬇ EXPORT HIGH-RES PNG PASS (1200×540)</span>
+          </button>
+          <p class="export-note">Client-side 1200×540 PNG export · Zero-CORS SVG-to-Canvas pipeline.</p>
+        </div>
+
+        <div class="pass-preview-stage" id="pass-tilt-stage">
+          <div class="pass-card-3d" id="pass-card-preview">
+            <div class="pass-foil-sheen" id="pass-foil-sheen" aria-hidden="true"></div>
+            <div class="pass-holo-streaks" id="pass-holo-streaks" aria-hidden="true"></div>
+            <div class="pass-svg-host" id="pass-svg-host"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button id="incursion-open" class="incursion-trigger">
+    <span>⟡</span>
+    INITIATE INCURSION
+</button>
+  </main>
+  
+<!-- ==========================================
+     THE INCURSION ENGINE
+     Independent Cinematic Experience
+========================================== -->
+
+<section id="incursion-scene" class="incursion-scene" aria-hidden="true">
+
+  <!-- BACKGROUND ENVIRONMENT -->
+  <div class="incursion-universe-bg">
+      <div class="incursion-nebula nebula-one"></div>
+      <div class="incursion-nebula nebula-two"></div>
+      <div class="incursion-starfield"></div>
+      <div class="incursion-grid"></div>
+      <div class="incursion-vignette"></div>
+  </div>
+
+  <!-- TOP SYSTEM BAR -->
+  <header class="incursion-topbar">
+
+      <div class="incursion-system-brand">
+          <span class="incursion-symbol">⟡</span>
+          <div>
+              <strong>MARVEL MULTIVERSE</strong>
+              <small>OBSERVATION NETWORK</small>
+          </div>
+      </div>
+
+      <div class="incursion-system-status">
+          <span class="status-light"></span>
+          MULTIVERSAL MONITORING ACTIVE
+      </div>
+
+      <button type="button" id="incursion-close"
+              class="incursion-exit">
+          EXIT EXPERIENCE <span>✕</span>
+      </button>
+
+  </header>
+
+
+  <!-- INTRODUCTION -->
+  <div class="incursion-intro">
+
+      <div class="incursion-classification">
+          CLASSIFIED // MULTIVERSAL INTELLIGENCE DIVISION
+      </div>
+
+      <h1>THE <span>INCURSION</span> ENGINE</h1>
+
+      <p>THREE REALITIES. ONE COLLISION.</p>
+
+      <div class="incursion-title-line"></div>
+
+  </div>
+
+
+  <!-- MAIN EXPERIENCE -->
+  <main class="incursion-experience">
+
+      <!-- LEFT: UNIVERSE NAVIGATION -->
+      <aside class="incursion-sidebar">
+
+          <div class="incursion-sidebar-title">
+              <span>REALITY INDEX</span>
+              <span>03 WORLDS DETECTED</span>
+          </div>
+
+          <button type="button" class="incursion-world-option"
+                  data-earth="616">
+              <span class="world-number">01</span>
+              <span class="world-option-info">
+                  <strong>EARTH-616</strong>
+                  <small>THE AVENGERS</small>
+              </span>
+              <span class="world-arrow">›</span>
+          </button>
+
+          <button type="button" class="incursion-world-option"
+                  data-earth="828">
+              <span class="world-number">02</span>
+              <span class="world-option-info">
+                  <strong>EARTH-828</strong>
+                  <small>FANTASTIC FOUR</small>
+              </span>
+              <span class="world-arrow">›</span>
+          </button>
+
+          <button type="button" class="incursion-world-option"
+                  data-earth="10005">
+              <span class="world-number">03</span>
+              <span class="world-option-info">
+                  <strong>EARTH-10005</strong>
+                  <small>THE X-MEN</small>
+              </span>
+              <span class="world-arrow">›</span>
+          </button>
+
+          <div class="incursion-sidebar-footer">
+              DESIGNATION DATABASE<br>
+              <span>CONNECTION ESTABLISHED</span>
+          </div>
+
+      </aside>
+
+
+      <!-- CENTER: COSMIC VISUALIZATION -->
+      <div class="incursion-visual">
+
+          <div class="incursion-visual-label">
+              <span>LIVE REALITY VISUALIZATION</span>
+              <span>SECTOR 07 // DEEP SPACE</span>
+          </div>
+
+          <div class="incursion-cosmos">
+
+              <div class="incursion-orbit orbit-outer"></div>
+              <div class="incursion-orbit orbit-middle"></div>
+              <div class="incursion-orbit orbit-inner"></div>
+
+              <div class="incursion-energy-ring"></div>
+
+              <!-- EARTH 616 -->
+              <button type="button"
+                      class="incursion-planet planet-616"
+                      data-earth="616"
+                      aria-label="Select Earth 616">
+                  <span class="planet-surface"></span>
+                  <span class="planet-atmosphere"></span>
+                  <span class="planet-label">616</span>
+              </button>
+
+              <!-- EARTH 828 -->
+              <button type="button"
+                      class="incursion-planet planet-828"
+                      data-earth="828"
+                      aria-label="Select Earth 828">
+                  <span class="planet-surface"></span>
+                  <span class="planet-atmosphere"></span>
+                  <span class="planet-label">828</span>
+              </button>
+
+              <!-- EARTH 10005 -->
+              <button type="button"
+                      class="incursion-planet planet-10005"
+                      data-earth="10005"
+                      aria-label="Select Earth 10005">
+                  <span class="planet-surface"></span>
+                  <span class="planet-atmosphere"></span>
+                  <span class="planet-label">10005</span>
+              </button>
+
+              <div class="incursion-core">
+                  <span>⟡</span>
+              </div>
+
+          </div>
+
+          <div class="incursion-visual-caption">
+              INTERDIMENSIONAL SPACE // OBSERVATION MODE
+          </div>
+
+      </div>
+
+
+      <!-- RIGHT: INTELLIGENCE -->
+      <aside class="incursion-intelligence">
+
+          <div class="incursion-intel-header">
+              <span>REALITY INTELLIGENCE</span>
+              <span>◈</span>
+          </div>
+
+          <div id="incursion-details">
+
+              <div class="incursion-intel-empty">
+                  <span>◉</span>
+                  <strong>NO REALITY SELECTED</strong>
+                  <p>Select a universe to access its intelligence data.</p>
+              </div>
+
+          </div>
+
+          <div class="incursion-intel-footer">
+              <span>SCAN STATUS</span>
+              <span>STANDBY</span>
+          </div>
+
+      </aside>
+
+  </main>
+
+
+  <!-- BOTTOM COMMAND DECK -->
+  <footer class="incursion-command-deck">
+
+      <div class="incursion-command-info">
+          <small>SELECTED REALITY</small>
+          <strong id="incursion-selected-name">NONE</strong>
+      </div>
+
+      <div class="incursion-command-status">
+          <span class="command-status-light"></span>
+          <span id="incursion-status-text">AWAITING INPUT</span>
+      </div>
+
+      <button type="button" id="incursion-simulate" disabled>
+          <span>⟡</span>
+          INITIATE INCURSION
+          <span>›</span>
+      </button>
+
+  </footer>
+
+
+  <!-- CONVERGENCE EVENT OVERLAY -->
+  <div id="incursion-event" class="incursion-event">
+
+      <div class="incursion-event-background">
+          <div class="incursion-event-flash"></div>
+          <div class="incursion-event-fractures"></div>
+      </div>
+
+      <div class="incursion-event-content">
+
+          <div class="incursion-event-classification">
+              MULTIVERSAL EMERGENCY // PRIORITY ZERO
+          </div>
+
+          <div class="incursion-event-symbol">⟡</div>
+
+          <h2>REALITY COLLAPSE</h2>
+
+          <p>AN INCURSION HAS BEEN DETECTED</p>
+
+          <div class="incursion-event-divider"></div>
+
+          <div class="incursion-event-reading">
+              <span>DIMENSIONAL STABILITY</span>
+              <strong>CRITICAL</strong>
+          </div>
+
+          <button type="button" id="incursion-reset">
+              REINITIALIZE OBSERVATION SYSTEM
+          </button>
+
+      </div>
+
+  </div>
+
+</section>
+
+<!-- END OF INCURSION ENGINE -->
+
+  <footer class="site-footer">
+    <p>AVENGERS: DOOMSDAY — INDIA THEATRICAL RELEASE DECEMBER 17, 2026</p>
+    <p class="footer-hint">Type <code>TOBEY</code> or <code>SPIDER</code> outside inputs—or click <code>🕸️</code>—for the Earth-96283 pass.</p>
+  </footer>
+
+  <canvas id="export-canvas" width="1200" height="540" hidden></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
